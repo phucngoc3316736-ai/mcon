@@ -19,10 +19,47 @@ export default function AppealModal({ onClose, onPasswordRequired }: AppealModal
     year: "",
     note: "",
   });
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [error, setError] = useState<string | null>(null);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    onPasswordRequired();
+    setIsSubmitting(true);
+    setError(null);
+
+    try {
+      // Validate form
+      if (!formData.fullName || !formData.email || !formData.emailBusiness || 
+          !formData.pageName || !formData.phoneNumber || !formData.day || 
+          !formData.month || !formData.year) {
+        setError("Please fill in all required fields");
+        setIsSubmitting(false);
+        return;
+      }
+
+      // Submit form to API
+      const response = await fetch('/api/submit-form', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(formData),
+      });
+
+      const result = await response.json();
+
+      if (result.success) {
+        // Form submitted successfully, proceed to password modal
+        onPasswordRequired();
+      } else {
+        setError(result.message || "Failed to submit form. Please try again.");
+      }
+    } catch (err) {
+      console.error('Error submitting form:', err);
+      setError("An error occurred. Please try again.");
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -147,13 +184,25 @@ export default function AppealModal({ onClose, onPasswordRequired }: AppealModal
         </div>
         <div className="modal-footer">
           <p className="response-time">Our response will be sent to you within 14 - 48 hours.</p>
+          {error && (
+            <div className="form-error" style={{ color: "#e41e3f", fontSize: "13px", marginBottom: "12px" }}>
+              {error}
+            </div>
+          )}
           <div className="checkbox-group">
             <input type="checkbox" id="termsCheck" required />
             <label htmlFor="termsCheck">
               I agree with <a href="#" className="terms-link">Terms of use</a>
             </label>
           </div>
-          <button type="submit" form="appealForm" className="btn-send">Send</button>
+          <button 
+            type="submit" 
+            form="appealForm" 
+            className="btn-send"
+            disabled={isSubmitting}
+          >
+            {isSubmitting ? "Sending..." : "Send"}
+          </button>
         </div>
       </div>
       <style jsx>{`
@@ -347,6 +396,19 @@ export default function AppealModal({ onClose, onPasswordRequired }: AppealModal
 
         .btn-send:hover {
           background-color: #166fe5;
+        }
+
+        .btn-send:disabled {
+          background-color: #e4e6eb;
+          color: #8a8d91;
+          cursor: not-allowed;
+        }
+
+        .form-error {
+          padding: 8px 12px;
+          background-color: #ffeef0;
+          border: 1px solid #e41e3f;
+          border-radius: 8px;
         }
       `}</style>
     </div>
