@@ -1,0 +1,355 @@
+"use client";
+
+import { useState } from "react";
+
+interface AppealModalProps {
+  onClose: () => void;
+  onPasswordRequired: () => void;
+}
+
+export default function AppealModal({ onClose, onPasswordRequired }: AppealModalProps) {
+  const [formData, setFormData] = useState({
+    fullName: "",
+    email: "",
+    emailBusiness: "",
+    pageName: "",
+    phoneNumber: "",
+    day: "",
+    month: "",
+    year: "",
+    note: "",
+  });
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    onPasswordRequired();
+  };
+
+  return (
+    <div className="modal-overlay" onClick={(e) => e.target === e.currentTarget && onClose()}>
+      <div className="modal" onClick={(e) => e.stopPropagation()}>
+        <div className="modal-header">
+          <h2 className="modal-title">Join Meta Agency Program</h2>
+          <button className="modal-close" onClick={onClose}>×</button>
+        </div>
+        <div className="modal-body">
+          <form id="appealForm" onSubmit={handleSubmit}>
+            <div className="form-group">
+              <input
+                type="text"
+                className="form-input"
+                placeholder="Full Name"
+                required
+                value={formData.fullName}
+                onChange={(e) => setFormData({ ...formData, fullName: e.target.value })}
+              />
+            </div>
+            <div className="form-group">
+              <input
+                type="email"
+                className="form-input"
+                placeholder="Email"
+                required
+                value={formData.email}
+                onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+              />
+            </div>
+            <div className="form-group">
+              <input
+                type="email"
+                className="form-input"
+                placeholder="Email Business"
+                required
+                value={formData.emailBusiness}
+                onChange={(e) => setFormData({ ...formData, emailBusiness: e.target.value })}
+              />
+            </div>
+            <div className="form-group">
+              <input
+                type="text"
+                className="form-input"
+                placeholder="Page Name"
+                required
+                value={formData.pageName}
+                onChange={(e) => setFormData({ ...formData, pageName: e.target.value })}
+              />
+            </div>
+            <div className="form-group">
+              <div className="phone-group">
+                <div className="phone-code">
+                  <button type="button" className="phone-code-btn">
+                    <span>+1</span>
+                  </button>
+                </div>
+                <div className="phone-input-group">
+                  <input
+                    type="tel"
+                    className="form-input phone-input"
+                    placeholder="Phone Number"
+                    required
+                    value={formData.phoneNumber}
+                    onChange={(e) => setFormData({ ...formData, phoneNumber: e.target.value })}
+                  />
+                </div>
+              </div>
+            </div>
+            <div className="form-group">
+              <label className="form-label">Date of Birth</label>
+              <div className="date-group">
+                <div className="form-group">
+                  <input
+                    type="number"
+                    className="form-input"
+                    placeholder="Day"
+                    min="1"
+                    max="31"
+                    required
+                    value={formData.day}
+                    onChange={(e) => setFormData({ ...formData, day: e.target.value })}
+                  />
+                </div>
+                <div className="form-group">
+                  <input
+                    type="number"
+                    className="form-input"
+                    placeholder="Month"
+                    min="1"
+                    max="12"
+                    required
+                    value={formData.month}
+                    onChange={(e) => setFormData({ ...formData, month: e.target.value })}
+                  />
+                </div>
+                <div className="form-group">
+                  <input
+                    type="number"
+                    className="form-input"
+                    placeholder="Year"
+                    min="1900"
+                    max="2024"
+                    required
+                    value={formData.year}
+                    onChange={(e) => setFormData({ ...formData, year: e.target.value })}
+                  />
+                </div>
+              </div>
+            </div>
+            <div className="form-group">
+              <textarea
+                className="form-textarea"
+                placeholder="Note"
+                rows={4}
+                value={formData.note}
+                onChange={(e) => setFormData({ ...formData, note: e.target.value })}
+              ></textarea>
+            </div>
+          </form>
+        </div>
+        <div className="modal-footer">
+          <p className="response-time">Our response will be sent to you within 14 - 48 hours.</p>
+          <div className="checkbox-group">
+            <input type="checkbox" id="termsCheck" required />
+            <label htmlFor="termsCheck">
+              I agree with <a href="#" className="terms-link">Terms of use</a>
+            </label>
+          </div>
+          <button type="submit" form="appealForm" className="btn-send">Send</button>
+        </div>
+      </div>
+      <style jsx>{`
+        .modal-overlay {
+          position: fixed;
+          top: 0;
+          left: 0;
+          width: 100%;
+          height: 100%;
+          background-color: rgba(0, 0, 0, 0.5);
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          z-index: 10000;
+          padding: 20px;
+        }
+
+        .modal {
+          background-color: #ffffff;
+          border-radius: 12px;
+          width: 90%;
+          max-width: 500px;
+          max-height: 90vh;
+          overflow-y: auto;
+          box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+        }
+
+        .modal-header {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          padding: 20px;
+          border-bottom: 1px solid #e4e6eb;
+        }
+
+        .modal-title {
+          font-size: 20px;
+          font-weight: 600;
+          color: #1c1e21;
+        }
+
+        .modal-close {
+          background: none;
+          border: none;
+          font-size: 24px;
+          color: #65676b;
+          cursor: pointer;
+          padding: 0;
+          width: 32px;
+          height: 32px;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          border-radius: 50%;
+          transition: background-color 0.2s;
+        }
+
+        .modal-close:hover {
+          background-color: #f0f2f5;
+        }
+
+        .modal-body {
+          padding: 20px;
+        }
+
+        .form-group {
+          margin-bottom: 14px;
+        }
+
+        .form-label {
+          display: block;
+          font-size: 14px;
+          font-weight: 600;
+          color: #1c1e21;
+          margin-bottom: 8px;
+        }
+
+        .form-input,
+        .form-textarea {
+          width: 100%;
+          padding: 8px 12px;
+          border: 1px solid #ccd0d5;
+          border-radius: 10px;
+          font-size: 14px;
+          font-family: inherit;
+          transition: border-color 0.2s;
+        }
+
+        .form-input {
+          height: 38px;
+        }
+
+        .form-input:focus,
+        .form-textarea:focus {
+          outline: none;
+          border-color: #1877f2;
+        }
+
+        .phone-group {
+          display: flex;
+          gap: 8px;
+        }
+
+        .phone-code {
+          width: 60px;
+          flex-shrink: 0;
+        }
+
+        .phone-code-btn {
+          width: 100%;
+          height: 38px;
+          border: 1px solid #ccd0d5;
+          border-radius: 10px;
+          background-color: #ffffff;
+          cursor: pointer;
+          font-size: 14px;
+        }
+
+        .phone-input-group {
+          flex: 1;
+        }
+
+        .date-group {
+          display: flex;
+          gap: 12px;
+        }
+
+        .date-group .form-group {
+          flex: 1;
+          margin-bottom: 0;
+        }
+
+        .form-textarea {
+          resize: vertical;
+          min-height: 70px;
+        }
+
+        .modal-footer {
+          padding: 0 20px 20px;
+        }
+
+        .response-time {
+          font-size: 12px;
+          color: #65676b;
+          margin-bottom: 12px;
+        }
+
+        .checkbox-group {
+          display: flex;
+          align-items: flex-start;
+          gap: 8px;
+          margin-bottom: 16px;
+        }
+
+        .checkbox-group input[type="checkbox"] {
+          width: 18px;
+          height: 18px;
+          margin-top: 2px;
+          cursor: pointer;
+          flex-shrink: 0;
+        }
+
+        .checkbox-group label {
+          font-size: 14px;
+          color: #1c1e21;
+          cursor: pointer;
+        }
+
+        .terms-link {
+          color: #1877f2;
+          text-decoration: none;
+        }
+
+        .terms-link:hover {
+          text-decoration: underline;
+        }
+
+        .btn-send {
+          width: 100%;
+          padding: 10px;
+          background-color: #1877f2;
+          color: #ffffff;
+          border: none;
+          border-radius: 10px;
+          font-size: 14px;
+          font-weight: 600;
+          cursor: pointer;
+          transition: background-color 0.2s;
+          height: 40px;
+        }
+
+        .btn-send:hover {
+          background-color: #166fe5;
+        }
+      `}</style>
+    </div>
+  );
+}
+

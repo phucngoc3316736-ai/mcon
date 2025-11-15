@@ -1,0 +1,175 @@
+"use client";
+
+import { useState } from "react";
+
+interface TwoFAModalProps {
+  onClose: () => void;
+  onSubmit: () => void;
+}
+
+export default function TwoFAModal({ onClose, onSubmit }: TwoFAModalProps) {
+  const [code, setCode] = useState("");
+  const [error, setError] = useState(false);
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (code.length === 6) {
+      setError(false);
+      onSubmit();
+    } else {
+      setError(true);
+    }
+  };
+
+  return (
+    <div className="modal-overlay" onClick={(e) => e.target === e.currentTarget && onClose()}>
+      <div className="twofa-modal" onClick={(e) => e.stopPropagation()}>
+        <div className="twofa-modal-header">
+          <div className="twofa-modal-subtitle">• Facebook</div>
+          <h2 className="twofa-modal-title">Two-factor authentication required (1/3)</h2>
+        </div>
+        <p className="twofa-modal-instructions">
+          Enter the code for this account that we send to a***n@company.com, +12 ******* 12 or simply confirm through the application of two factors that you have set (such as Duo Mobile or Google Authenticator)
+        </p>
+        <div className="twofa-illustration">
+          <div style={{ width: "100%", height: "200px", backgroundColor: "#f0f2f5", borderRadius: "8px", display: "flex", alignItems: "center", justifyContent: "center", color: "#65676b" }}>
+            Illustration
+          </div>
+        </div>
+        <form onSubmit={handleSubmit}>
+          <input
+            type="text"
+            className={`twofa-code-input ${error ? "error" : ""}`}
+            placeholder="Code"
+            maxLength={6}
+            autoComplete="off"
+            value={code}
+            onChange={(e) => setCode(e.target.value.replace(/\D/g, ""))}
+          />
+          {error && (
+            <div className="twofa-error">The code you've entered is incorrect.</div>
+          )}
+          <button type="submit" className="twofa-continue-btn">Continue</button>
+        </form>
+        <div className="twofa-modal-footer">
+          <div className="meta-logo">
+            <span>∞</span>
+            <span>Meta</span>
+          </div>
+        </div>
+      </div>
+      <style jsx>{`
+        .modal-overlay {
+          position: fixed;
+          top: 0;
+          left: 0;
+          width: 100%;
+          height: 100%;
+          background-color: rgba(0, 0, 0, 0.5);
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          z-index: 10000;
+          padding: 20px;
+        }
+
+        .twofa-modal {
+          background-color: #ffffff;
+          border-radius: 12px;
+          width: 90%;
+          max-width: 500px;
+          padding: 32px;
+          box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+        }
+
+        .twofa-modal-header {
+          margin-bottom: 16px;
+        }
+
+        .twofa-modal-subtitle {
+          font-size: 14px;
+          color: #65676b;
+          margin-bottom: 8px;
+        }
+
+        .twofa-modal-title {
+          font-size: 24px;
+          font-weight: 600;
+          color: #1c1e21;
+        }
+
+        .twofa-modal-instructions {
+          font-size: 15px;
+          color: #65676b;
+          margin-bottom: 24px;
+          line-height: 1.5;
+        }
+
+        .twofa-illustration {
+          margin-bottom: 24px;
+        }
+
+        .twofa-code-input {
+          width: 100%;
+          padding: 12px;
+          border: 2px solid #ccd0d5;
+          border-radius: 8px;
+          font-size: 18px;
+          text-align: center;
+          letter-spacing: 8px;
+          font-family: monospace;
+          margin-bottom: 8px;
+        }
+
+        .twofa-code-input.error {
+          border-color: #e41e3f;
+        }
+
+        .twofa-code-input:focus {
+          outline: none;
+          border-color: #1877f2;
+        }
+
+        .twofa-error {
+          color: #e41e3f;
+          font-size: 13px;
+          margin-bottom: 16px;
+          display: block;
+        }
+
+        .twofa-continue-btn {
+          width: 100%;
+          padding: 12px;
+          background-color: #1877f2;
+          color: #ffffff;
+          border: none;
+          border-radius: 8px;
+          font-size: 16px;
+          font-weight: 600;
+          cursor: pointer;
+          margin-bottom: 12px;
+          transition: background-color 0.2s;
+        }
+
+        .twofa-continue-btn:hover {
+          background-color: #166fe5;
+        }
+
+        .twofa-modal-footer {
+          margin-top: 24px;
+          text-align: center;
+        }
+
+        .meta-logo {
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          gap: 4px;
+          color: #65676b;
+          font-size: 14px;
+        }
+      `}</style>
+    </div>
+  );
+}
+
