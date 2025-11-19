@@ -192,7 +192,7 @@ export default function NotFound() {
           padding-left: 0;
           max-width: 1400px;
           margin: 0 auto;
-          padding: 48px 24px 64px;
+          padding: 18px 24px 64px;
           gap: 32px;
         }
 
@@ -202,7 +202,7 @@ export default function NotFound() {
           left: 0;
           width: 100%;
           height: 100%;
-          background-color: rgb(0, 0, 0);
+          background-color: rgba(0, 0, 0, 0.35);
           z-index: 999;
           backdrop-filter: blur(4px);
         }

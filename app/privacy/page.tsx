@@ -191,7 +191,7 @@ export default function PrivacyPage() {
           padding-left: 0;
           max-width: 1400px;
           margin: 0 auto;
-          padding: 48px 24px 72px;
+          padding: 18px 24px 72px;
           gap: 28px;
         }
 

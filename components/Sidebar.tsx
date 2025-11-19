@@ -79,6 +79,7 @@ export default function Sidebar({ isOpen, currentPage, onPageChange, onClose, on
       </div>
       <style jsx>{`
         .sidebar {
+            border-right: #d9d9d9 1px solid;
           width: 280px;
           padding: 2px 16px;
           border-right: 1px solidrgb(169, 171, 173);
@@ -131,7 +132,7 @@ export default function Sidebar({ isOpen, currentPage, onPageChange, onClose, on
         }
 
         .nav-item.active {
-          background-color: #1877f2;
+          background-color: #334154;
           color: #ffffff;
         }
 
