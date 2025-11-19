@@ -81,16 +81,13 @@ export default function Sidebar({ isOpen, currentPage, onPageChange, onClose, on
         .sidebar {
           width: 280px;
           padding: 24px 16px;
-          border-right: 1px solid #e4e6eb;
-          background-color: #ffffff;
-          height: 100vh;
+          border-right: 1px solid #d1d4d8;
+          background-color: #e4e6eb;
+          min-height: 100vh;
           overflow-y: auto;
           z-index: 1000;
           transition: transform 0.3s ease-in-out;
           flex-shrink: 0;
-          position: sticky;
-          top: 0;
-          align-self: flex-start;
         }
 
         .logo {
@@ -134,7 +131,7 @@ export default function Sidebar({ isOpen, currentPage, onPageChange, onClose, on
         }
 
         .nav-item.active {
-          background-color: #343a40;
+          background-color: #1877f2;
           color: #ffffff;
         }
 
@@ -178,7 +175,7 @@ export default function Sidebar({ isOpen, currentPage, onPageChange, onClose, on
 
           .sidebar.active {
             transform: translateX(0);
-            background-color: #ffffff;
+            background-color: #e4e6eb;
           }
         }
       `}</style>

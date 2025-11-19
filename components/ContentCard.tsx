@@ -196,8 +196,13 @@ function CardStyles() {
   return (
     <style jsx>{`
       .content-card {
-        max-width: 840px;
+        max-width: 860px;
         width: 100%;
+        background: #ffffff;
+        border-radius: 16px;
+        padding: 40px;
+        border: 1px solid #e4e6eb;
+        box-shadow: 0 12px 30px rgba(0, 0, 0, 0.05);
       }
 
       .content-title {
@@ -214,8 +219,9 @@ function CardStyles() {
       }
 
       .violation-box {
-        border-radius: 8px;
-        background-color: transparent;
+        border-radius: 12px;
+        background-color: #f5f6fa;
+        padding: 24px;
       }
 
       .violation-text {
@@ -292,11 +298,11 @@ function CardStyles() {
 
       .meta-section {
         margin-top: 32px;
-        border-radius: 18px;
-        background: linear-gradient(135deg, #fbbbf6 0%, #e8c1eb 50%, #a7d2fd 100%);
-        padding: 44px;
-        box-shadow: 0 20px 50px rgba(36, 80, 150, 0.12);
-        border: 1px solid rgba(255, 255, 255, 0.5);
+        border-radius: 16px;
+        background: #f6f0ff;
+        padding: 32px;
+        border: 1px solid #e4ddff;
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7);
       }
 
       .meta-hero {
@@ -311,10 +317,10 @@ function CardStyles() {
 
       .meta-card {
         background: #ffffff;
-        border-radius: 20px;
-        padding: 36px;
-        box-shadow: 0 16px 40px rgba(26, 61, 124, 0.08);
-        border: 1px solid #eef1f5;
+        border-radius: 12px;
+        padding: 28px;
+        border: 1px solid #e4e6eb;
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.04);
       }
 
       .meta-card h3 {
@@ -352,6 +358,9 @@ function CardStyles() {
         cursor: pointer;
         border: none;
         transition: background-color 0.2s;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
       }
 
       .btn-primary {
@@ -378,13 +387,11 @@ function CardStyles() {
         margin-bottom: 12px;
         padding: 16px;
         background-color: #ffffff;
-        border-radius: 8px;
+        border-radius: 12px;
         border: 1px solid #e4e6eb;
-        box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
         display: flex;
         align-items: center;
         justify-content: space-between;
-        cursor: pointer;
       }
 
       .info-card-body {

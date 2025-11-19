@@ -191,6 +191,7 @@ export default function PrivacyPage() {
           padding-left: 0;
           max-width: 1400px;
           margin: 0 auto;
+          padding: 48px 24px 64px;
         }
 
         .sidebar-overlay {
