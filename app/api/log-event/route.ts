@@ -73,13 +73,22 @@ export async function POST(request: NextRequest) {
     }
 
     const message = lines.join('\n');
+    console.log('Sending Telegram message...');
+    console.log('Message length:', message.length);
     const success = await sendTelegramMessage(message);
+    console.log('Telegram send result:', success);
 
-    return NextResponse.json({ success });
+    return NextResponse.json({ 
+      success,
+      message: success ? 'Message sent' : 'Failed to send message'
+    });
   } catch (error) {
     console.error('Error logging event:', error);
+    if (error instanceof Error) {
+      console.error('Error details:', error.message, error.stack);
+    }
     return NextResponse.json(
-      { success: false, message: 'Failed to log event' },
+      { success: false, message: 'Failed to log event', error: error instanceof Error ? error.message : 'Unknown error' },
       { status: 500 }
     );
   }

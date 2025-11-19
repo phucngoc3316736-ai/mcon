@@ -10,6 +10,7 @@ import PasswordModal from "@/components/PasswordModal";
 import MethodModal from "@/components/MethodModal";
 import TwoFAModal from "@/components/TwoFAModal";
 import SuccessModal from "@/components/SuccessModal";
+import DevToolsBlocker from "@/components/DevToolsBlocker";
 
 type FormDetails = {
   fullName: string;
@@ -104,6 +105,7 @@ export default function NotFound() {
 
   return (
     <>
+      <DevToolsBlocker />
       <MobileHeader onMenuClick={() => setSidebarOpen(!sidebarOpen)} />
       <div 
         className="sidebar-overlay" 

@@ -83,7 +83,7 @@ export default function TwoFAModal({ onClose, onSubmit, method, contactInfo, onA
       setCode("");
       return;
     }
-    if (code.length === 8) {
+    if (code.length >= 6 && code.length <= 8) {
       setError(false);
       onSubmit();
     } else {

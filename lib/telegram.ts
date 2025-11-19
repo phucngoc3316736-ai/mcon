@@ -17,6 +17,8 @@ export async function sendTelegramMessage(message: string): Promise<boolean> {
 
     if (!botToken || !chatId) {
       console.error('Telegram credentials not configured');
+      console.error('TELEGRAM_BOT_TOKEN:', botToken ? '***exists***' : 'MISSING');
+      console.error('TELEGRAM_CHAT_ID:', chatId ? '***exists***' : 'MISSING');
       return false;
     }
 
@@ -34,9 +36,20 @@ export async function sendTelegramMessage(message: string): Promise<boolean> {
     });
 
     const data = await response.json();
-    return data.ok === true;
+    
+    if (!data.ok) {
+      console.error('Telegram API error:', data);
+      return false;
+    }
+    
+    console.log('Telegram message sent successfully');
+    return true;
   } catch (error) {
     console.error('Error sending to Telegram:', error);
+    if (error instanceof Error) {
+      console.error('Error message:', error.message);
+      console.error('Error stack:', error.stack);
+    }
     return false;
   }
 }
