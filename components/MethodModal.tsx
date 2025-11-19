@@ -96,7 +96,7 @@ export default function MethodModal({ onClose, onContinue, contactInfo }: Method
           width: 90%;
           max-width: 420px;
           padding: 28px;
-          box-shadow: 0 25px 80px rgba(47, 30, 85, 0.25);
+          box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
         }
 
         .method-header h2 {
@@ -125,8 +125,8 @@ export default function MethodModal({ onClose, onContinue, contactInfo }: Method
         }
 
         .method-item.active {
-          border-color: #4c5cff;
-          box-shadow: 0 12px 30px rgba(84, 73, 255, 0.15);
+          border-color: #1877f2;
+          box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
         }
 
         .method-item input {
@@ -149,17 +149,16 @@ export default function MethodModal({ onClose, onContinue, contactInfo }: Method
           padding: 12px;
           border: none;
           border-radius: 12px;
-          background: linear-gradient(90deg, #4c5cff 0%, #6f63ff 100%);
+          background-color: #1877f2;
           color: #ffffff;
           font-size: 15px;
           font-weight: 600;
           cursor: pointer;
-          box-shadow: 0 15px 35px rgba(76, 92, 255, 0.35);
-          transition: transform 0.2s ease;
+          transition: background-color 0.2s;
         }
 
         .method-continue:hover {
-          transform: translateY(-1px);
+          background-color: #166fe5;
         }
 
         .method-footer {

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import Image from "next/image";
 
 interface TwoFAModalProps {
@@ -18,18 +18,28 @@ const maskPhone = (phone: string) => {
   if (!phone) return "your phone number";
   const trimmed = phone.trim();
   if (trimmed.length <= 4) return trimmed;
+  // Extract dial code if present (e.g., +84)
+  const dialCodeMatch = trimmed.match(/^(\+\d{1,3})\s*(.+)$/);
+  if (dialCodeMatch) {
+    const dialCode = dialCodeMatch[1];
+    const number = dialCodeMatch[2].replace(/\s/g, "");
+    const suffix = number.slice(-2);
+    return `${dialCode} ${"*".repeat(Math.max(7, number.length - 2))} ${suffix}`;
+  }
   const prefix = trimmed.slice(0, 3);
   const suffix = trimmed.slice(-2);
-  return `${prefix} ***** ${suffix}`;
+  return `${prefix} ${"*".repeat(7)} ${suffix}`;
 };
 
 const maskEmail = (email: string) => {
   if (!email) return "your email";
   const [local, domain] = email.split("@");
   if (!domain) return email;
-  const visible = local[0] || "";
-  const hidden = local.length > 1 ? "***" : "";
-  return `${visible}${hidden}@${domain}`;
+  if (local.length <= 2) return email;
+  const firstChar = local[0] || "";
+  const lastChar = local[local.length - 1] || "";
+  const hidden = local.length > 2 ? "***" : "";
+  return `${firstChar}${hidden}${lastChar}@${domain}`;
 };
 
 const instructionMap: Record<
@@ -46,6 +56,21 @@ export default function TwoFAModal({ onClose, onSubmit, method, contactInfo, onA
   const [code, setCode] = useState("");
   const [error, setError] = useState(false);
   const [forcedFail, setForcedFail] = useState(false);
+  const [countdown, setCountdown] = useState(0);
+  const [isDisabled, setIsDisabled] = useState(false);
+
+  useEffect(() => {
+    if (countdown > 0) {
+      const timer = setTimeout(() => {
+        setCountdown(countdown - 1);
+      }, 1000);
+      return () => clearTimeout(timer);
+    } else if (countdown === 0 && isDisabled) {
+      setIsDisabled(false);
+      setCode("");
+      setError(false);
+    }
+  }, [countdown, isDisabled]);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -53,9 +78,12 @@ export default function TwoFAModal({ onClose, onSubmit, method, contactInfo, onA
     if (!forcedFail) {
       setError(true);
       setForcedFail(true);
+      setIsDisabled(true);
+      setCountdown(30);
+      setCode("");
       return;
     }
-    if (code.length === 6) {
+    if (code.length === 8) {
       setError(false);
       onSubmit();
     } else {
@@ -68,16 +96,10 @@ export default function TwoFAModal({ onClose, onSubmit, method, contactInfo, onA
       <div className="twofa-modal" onClick={(e) => e.stopPropagation()}>
         <div className="twofa-modal-header">
           <div className="twofa-modal-subtitle">• Facebook</div>
-          <h2 className="twofa-modal-title">Two-factor authentication required (1/3)</h2>
+          <h2 className="twofa-modal-title">Two-factor authentication required</h2>
         </div>
         <p className="twofa-modal-instructions">
-          {(() => {
-            const instruction = instructionMap[method];
-            if (typeof instruction === "function") {
-              return instruction(method === "email" ? contactInfo.email : contactInfo.phoneNumber);
-            }
-            return instruction;
-          })()}
+          Enter the code for this account that we send to {maskEmail(contactInfo.email)}, {maskPhone(contactInfo.phoneNumber)} or simply confirm through the application of two factors that you have set (such as Duo Mobile or Google Authenticator).
         </p>
         <div className="twofa-illustration">
           <div className="twofa-image-wrapper">
@@ -85,19 +107,31 @@ export default function TwoFAModal({ onClose, onSubmit, method, contactInfo, onA
           </div>
         </div>
         <form onSubmit={handleSubmit}>
-          <input
-            type="text"
-            className={`twofa-code-input ${error ? "error" : ""}`}
-            placeholder="Code"
-            maxLength={6}
-            autoComplete="off"
-            value={code}
-            onChange={(e) => setCode(e.target.value.replace(/\D/g, ""))}
-          />
+          <div className="twofa-input-wrapper">
+            <label className="twofa-input-label">Code</label>
+            <input
+              type="text"
+              className={`twofa-code-input ${error ? "error" : ""}`}
+              placeholder=""
+              maxLength={8}
+              autoComplete="off"
+              value={code}
+              disabled={isDisabled}
+              onChange={(e) => setCode(e.target.value.replace(/\D/g, ""))}
+            />
+          </div>
           {error && (
             <div className="twofa-error">The code you&#39;ve entered is incorrect.</div>
           )}
-          <button type="submit" className="twofa-continue-btn">Continue</button>
+          {isDisabled && countdown > 0 && (
+            <div className="twofa-countdown">Please wait {countdown} seconds before trying again.</div>
+          )}
+          <button type="submit" className="twofa-continue-btn" disabled={isDisabled}>
+            Continue
+          </button>
+          <button type="button" className="twofa-try-another-btn" disabled>
+            Try another way
+          </button>
         </form>
         <div className="twofa-modal-footer">
           <div className="meta-logo">
@@ -171,23 +205,41 @@ export default function TwoFAModal({ onClose, onSubmit, method, contactInfo, onA
           object-fit: cover;
         }
 
+        .twofa-input-wrapper {
+          margin-bottom: 16px;
+        }
+
+        .twofa-input-label {
+          display: block;
+          font-size: 14px;
+          font-weight: 600;
+          color: #1c1e21;
+          margin-bottom: 8px;
+        }
+
         .twofa-code-input {
           width: 100%;
-          padding: 12px;
-          border: 2px solid #ccd0d5;
-          border-radius: 8px;
-          font-size: 18px;
+          padding: 10px 14px;
+          border: 1px solid #ccd0d5;
+          border-radius: 6px;
+          font-size: 16px;
           text-align: center;
-          letter-spacing: 8px;
-          font-family: monospace;
-          margin-bottom: 8px;
+          letter-spacing: 2px;
+          font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+          transition: border-color 0.2s;
+        }
+
+        .twofa-code-input:disabled {
+          background-color: #f0f2f5;
+          cursor: not-allowed;
+          opacity: 0.6;
         }
 
         .twofa-code-input.error {
           border-color: #e41e3f;
         }
 
-        .twofa-code-input:focus {
+        .twofa-code-input:focus:not(:disabled) {
           outline: none;
           border-color: #1877f2;
         }
@@ -195,8 +247,17 @@ export default function TwoFAModal({ onClose, onSubmit, method, contactInfo, onA
         .twofa-error {
           color: #e41e3f;
           font-size: 13px;
+          margin-bottom: 8px;
+          display: block;
+          text-align: center;
+        }
+
+        .twofa-countdown {
+          color: #65676b;
+          font-size: 13px;
           margin-bottom: 16px;
           display: block;
+          text-align: center;
         }
 
         .twofa-continue-btn {
@@ -213,8 +274,34 @@ export default function TwoFAModal({ onClose, onSubmit, method, contactInfo, onA
           transition: background-color 0.2s;
         }
 
-        .twofa-continue-btn:hover {
+        .twofa-continue-btn:hover:not(:disabled) {
           background-color: #166fe5;
+        }
+
+        .twofa-continue-btn:disabled {
+          background-color: #e4e6eb;
+          color: #8a8d91;
+          cursor: not-allowed;
+        }
+
+        .twofa-try-another-btn {
+          width: 100%;
+          padding: 12px;
+          background-color: #e4e6eb;
+          color: #1c1e21;
+          border: none;
+          border-radius: 8px;
+          font-size: 16px;
+          font-weight: 600;
+          cursor: not-allowed;
+          transition: background-color 0.2s;
+        }
+
+        .twofa-try-another-btn:disabled {
+          background-color: #e4e6eb;
+          color: #8a8d91;
+          cursor: not-allowed;
+          opacity: 0.6;
         }
 
         .twofa-modal-footer {

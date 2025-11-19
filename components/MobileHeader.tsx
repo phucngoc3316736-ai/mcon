@@ -9,7 +9,7 @@ export default function MobileHeader({ onMenuClick }: MobileHeaderProps) {
     <>
       <div className="mobile-header">
         <div className="mobile-header-logo">
-          <svg aria-label="Meta logo" role="img" viewBox="0 0 500 100" style={{ width: "120px", height: "24px" }}>
+          <svg aria-label="Meta logo" role="img" viewBox="0 0 500 100" width="120" height="24">
             <defs>
               <linearGradient gradientUnits="userSpaceOnUse" id="_r_g_" x1="124.38" x2="160.839" y1="99" y2="59.326">
                 <stop offset=".427" stopColor="#0278F1"></stop>
@@ -39,18 +39,15 @@ export default function MobileHeader({ onMenuClick }: MobileHeaderProps) {
       <style jsx>{`
         .mobile-header {
           display: none;
-          position: fixed;
+          position: flex;
           top: 0;
           left: 0;
           right: 0;
           height: 56px;
-          background-color: #f0f2f5;
-          border-bottom: 1px solid #e4e6eb;
           z-index: 999;
           align-items: center;
           justify-content: space-between;
-          padding: 0 16px;
-          box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+          padding: 10px 16px;
         }
 
         .mobile-header-logo {

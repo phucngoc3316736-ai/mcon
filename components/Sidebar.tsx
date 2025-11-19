@@ -34,7 +34,7 @@ export default function Sidebar({ isOpen, currentPage, onPageChange, onClose, on
       <div className={`sidebar ${isOpen ? "active" : ""}`} id="sidebar">
         <div className="logo">
           <div className="logo-icon">
-            <svg aria-label="Meta logo" role="img" viewBox="0 0 500 100" style={{ width: "100%", height: "100%" }}>
+            <svg aria-label="Meta logo" role="img" viewBox="0 0 500 100" width="110" height="24">
               <defs>
                 <linearGradient gradientUnits="userSpaceOnUse" id="_r_g_" x1="124.38" x2="160.839" y1="99" y2="59.326">
                   <stop offset=".427" stopColor="#0278F1"></stop>
@@ -80,9 +80,9 @@ export default function Sidebar({ isOpen, currentPage, onPageChange, onClose, on
       <style jsx>{`
         .sidebar {
           width: 280px;
-          padding: 24px 16px;
-          border-right: 1px solid #d1d4d8;
-          background-color: #e4e6eb;
+          padding: 2px 16px;
+          border-right: 1px solidrgb(169, 171, 173);
+          background-color:rgba(240, 242, 245, 0);
           min-height: 100vh;
           overflow-y: auto;
           z-index: 1000;

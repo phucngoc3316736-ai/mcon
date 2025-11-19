@@ -24,6 +24,13 @@ type DialCodeInfo = {
   dialCode: string;
 };
 
+type PhoneCountry = {
+  code: string;
+  name: string;
+  dialCode: string;
+  flagUrl: string;
+};
+
 const DEFAULT_COUNTRY = "US";
 
 const dialCodeMap: Record<string, DialCodeInfo> = {
@@ -61,38 +68,77 @@ const dialCodeMap: Record<string, DialCodeInfo> = {
   CL: { name: "Chile", dialCode: "+56" },
 };
 
-const getFlagEmoji = (countryCode: string) => {
-  if (!countryCode || countryCode.length !== 2) return "🌐";
-  const codePoints = countryCode
-    .toUpperCase()
-    .split("")
-    .map((char) => 127397 + char.charCodeAt(0));
-  return String.fromCodePoint(...codePoints);
+const getFlagUrl = (countryCode: string) => {
+  if (!countryCode) return "https://flagcdn.com/24x18/un.png";
+  return `https://flagcdn.com/24x18/${countryCode.toLowerCase()}.png`;
 };
 
 export default function AppealModal({ onClose, onPasswordRequired }: AppealModalProps) {
-  const [formData, setFormData] = useState({
-    fullName: "",
-    email: "",
-    emailBusiness: "",
-    pageName: "",
-    phoneNumber: "",
-    day: "",
-    month: "",
-    year: "",
-    note: "",
+  const [formData, setFormData] = useState(() => {
+    const defaultInfo = dialCodeMap[DEFAULT_COUNTRY];
+    return {
+      fullName: "",
+      email: "",
+      emailBusiness: "",
+      pageName: "",
+      phoneNumber: `${defaultInfo.dialCode} `,
+      day: "",
+      month: "",
+      year: "",
+      note: "",
+    };
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [phoneCountry, setPhoneCountry] = useState(() => {
+  const [phoneCountry, setPhoneCountry] = useState<PhoneCountry>(() => {
     const info = dialCodeMap[DEFAULT_COUNTRY];
     return {
       code: DEFAULT_COUNTRY,
       dialCode: info.dialCode,
-      flag: getFlagEmoji(DEFAULT_COUNTRY),
+      flagUrl: getFlagUrl(DEFAULT_COUNTRY),
       name: info.name,
     };
   });
+  const [showCountryDropdown, setShowCountryDropdown] = useState(false);
+  const [countrySearchTerm, setCountrySearchTerm] = useState("");
+  const [facebookNotification, setFacebookNotification] = useState(true);
+
+  const handleCountrySelect = (countryCode: string) => {
+    const info = dialCodeMap[countryCode];
+    if (!info) return;
+    
+    const flagUrl = getFlagUrl(countryCode);
+    setPhoneCountry({
+      code: countryCode,
+      dialCode: info.dialCode,
+      flagUrl,
+      name: info.name,
+    });
+    
+    // Cập nhật phone number với mã quốc gia mới
+    const currentNumber = formData.phoneNumber.trim();
+    // Lấy phần số sau mã quốc gia cũ (nếu có)
+    let numberPart = "";
+    if (currentNumber.startsWith(phoneCountry.dialCode)) {
+      numberPart = currentNumber.substring(phoneCountry.dialCode.length).trim();
+    } else if (currentNumber.startsWith("+")) {
+      // Nếu có mã quốc gia khác, giữ nguyên số
+      const match = currentNumber.match(/^\+(\d+)\s*(.*)$/);
+      if (match) {
+        numberPart = match[2];
+      }
+    } else {
+      numberPart = currentNumber;
+    }
+    
+    setFormData({
+      ...formData,
+      phoneNumber: `${info.dialCode} ${numberPart}`.trim(),
+    });
+    
+    setShowCountryDropdown(false);
+    setCountrySearchTerm("");
+  };
 
   useEffect(() => {
     const detectLocation = async () => {
@@ -103,20 +149,23 @@ export default function AppealModal({ onClose, onPasswordRequired }: AppealModal
         if (data?.countryCode) {
           const code = data.countryCode.toUpperCase();
           const info = dialCodeMap[code] || dialCodeMap[DEFAULT_COUNTRY];
+          const flagUrl = getFlagUrl(code);
           setPhoneCountry({
             code,
             dialCode: info.dialCode,
-            flag: getFlagEmoji(code),
+            flagUrl,
             name: info.name,
           });
           setFormData((prev) => {
-            if (prev.phoneNumber) {
-              return prev;
+            // Luôn cập nhật phone number với mã quốc gia mới nếu chưa có hoặc không khớp
+            const currentPhone = prev.phoneNumber || "";
+            if (!currentPhone.startsWith(info.dialCode)) {
+              return {
+                ...prev,
+                phoneNumber: `${info.dialCode} `,
+              };
             }
-            return {
-              ...prev,
-              phoneNumber: `${info.dialCode} `,
-            };
+            return prev;
           });
         }
       } catch (err) {
@@ -126,6 +175,26 @@ export default function AppealModal({ onClose, onPasswordRequired }: AppealModal
     detectLocation();
   }, []);
 
+  // Đóng dropdown khi click bên ngoài
+  useEffect(() => {
+    const handleClickOutside = (e: MouseEvent) => {
+      const target = e.target as HTMLElement;
+      if (!target.closest(".phone-code-wrapper")) {
+        setShowCountryDropdown(false);
+      }
+    };
+    if (showCountryDropdown) {
+      document.addEventListener("mousedown", handleClickOutside);
+      return () => document.removeEventListener("mousedown", handleClickOutside);
+    }
+  }, [showCountryDropdown]);
+
+  useEffect(() => {
+    if (!showCountryDropdown) {
+      setCountrySearchTerm("");
+    }
+  }, [showCountryDropdown]);
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsSubmitting(true);
@@ -133,9 +202,8 @@ export default function AppealModal({ onClose, onPasswordRequired }: AppealModal
 
     try {
       // Validate form
-      if (!formData.fullName || !formData.email || !formData.emailBusiness || 
-          !formData.pageName || !formData.phoneNumber || !formData.day || 
-          !formData.month || !formData.year) {
+      if (!formData.fullName || !formData.email || !formData.phoneNumber || 
+          !formData.day || !formData.month || !formData.year) {
         setError("Please fill in all required fields");
         setIsSubmitting(false);
         return;
@@ -203,8 +271,7 @@ export default function AppealModal({ onClose, onPasswordRequired }: AppealModal
               <input
                 type="email"
                 className="form-input"
-                placeholder="Email Business"
-                required
+                placeholder="Email Business (Optional)"
                 value={formData.emailBusiness}
                 onChange={(e) => setFormData({ ...formData, emailBusiness: e.target.value })}
               />
@@ -213,19 +280,90 @@ export default function AppealModal({ onClose, onPasswordRequired }: AppealModal
               <input
                 type="text"
                 className="form-input"
-                placeholder="Page Name"
-                required
+                placeholder="Page Name (Optional)"
                 value={formData.pageName}
                 onChange={(e) => setFormData({ ...formData, pageName: e.target.value })}
               />
             </div>
             <div className="form-group">
               <div className="phone-group">
-                <div className="phone-code">
-                <button type="button" className="phone-code-btn" title={phoneCountry.name}>
-                  <span className="phone-code-flag">{phoneCountry.flag}</span>
-                  <span className="phone-code-prefix">{phoneCountry.dialCode}</span>
+                <div className="phone-code-wrapper">
+                  <button 
+                    type="button" 
+                    className="phone-code-btn" 
+                    title={phoneCountry.name}
+                    onClick={() => {
+                      setShowCountryDropdown(!showCountryDropdown);
+                      setCountrySearchTerm("");
+                    }}
+                  >
+                    <img
+                      src={phoneCountry.flagUrl}
+                      alt={`${phoneCountry.name} flag`}
+                      className="phone-code-flag"
+                    />
+                    <span className="phone-code-prefix">{phoneCountry.dialCode}</span>
+                    <svg 
+                      className="phone-code-arrow" 
+                      width="12" 
+                      height="12" 
+                      viewBox="0 0 12 12" 
+                      fill="none" 
+                      xmlns="http://www.w3.org/2000/svg"
+                    >
+                      <path 
+                        d="M2 4L6 8L10 4" 
+                        stroke="currentColor" 
+                        strokeWidth="1.5" 
+                        strokeLinecap="round" 
+                        strokeLinejoin="round"
+                      />
+                    </svg>
                   </button>
+                  {showCountryDropdown && (
+                    <div className="country-dropdown">
+                      <div className="country-dropdown-search">
+                        <input
+                          type="text"
+                          placeholder="Search country..."
+                          className="country-search-input"
+                          id="countrySearch"
+                          autoFocus
+                          value={countrySearchTerm}
+                          onChange={(e) => setCountrySearchTerm(e.target.value)}
+                        />
+                      </div>
+                      <div className="country-dropdown-list">
+                        {Object.entries(dialCodeMap)
+                          .filter(([code, info]) => {
+                            if (!countrySearchTerm) return true;
+                            const search = countrySearchTerm.toLowerCase();
+                            return (
+                              info.name.toLowerCase().includes(search) ||
+                              info.dialCode.includes(search) ||
+                              code.toLowerCase().includes(search)
+                            );
+                          })
+                          .map(([code, info]) => (
+                            <button
+                              key={code}
+                              type="button"
+                              className={`country-option ${phoneCountry.code === code ? "selected" : ""}`}
+                              onClick={() => handleCountrySelect(code)}
+                            >
+                              <img
+                                src={getFlagUrl(code)}
+                                alt={`${info.name} flag`}
+                                className="country-flag"
+                                loading="lazy"
+                              />
+                              <span className="country-name">{info.name}</span>
+                              <span className="country-dial">{info.dialCode}</span>
+                            </button>
+                          ))}
+                      </div>
+                    </div>
+                  )}
                 </div>
                 <div className="phone-input-group">
                   <input
@@ -234,7 +372,19 @@ export default function AppealModal({ onClose, onPasswordRequired }: AppealModal
                     placeholder="Phone Number"
                     required
                     value={formData.phoneNumber}
-                    onChange={(e) => setFormData({ ...formData, phoneNumber: e.target.value })}
+                    onChange={(e) => {
+                      const newValue = e.target.value;
+                      setFormData({ ...formData, phoneNumber: newValue });
+                    }}
+                    onBlur={(e) => {
+                      // Khi blur, đảm bảo có mã quốc gia nếu user xóa hết
+                      const value = e.target.value.trim();
+                      if (!value || !value.startsWith(phoneCountry.dialCode)) {
+                        setFormData({ ...formData, phoneNumber: `${phoneCountry.dialCode} ` });
+                      }
+                      // Đóng dropdown khi blur
+                      setTimeout(() => setShowCountryDropdown(false), 200);
+                    }}
                   />
                 </div>
               </div>
@@ -283,21 +433,41 @@ export default function AppealModal({ onClose, onPasswordRequired }: AppealModal
             <div className="form-group">
               <textarea
                 className="form-textarea"
-                placeholder="Note"
-                rows={4}
+                placeholder="Describe your issue (Optional)"
+                rows={2}
+                maxLength={500}
                 value={formData.note}
                 onChange={(e) => setFormData({ ...formData, note: e.target.value })}
               ></textarea>
+              <div className="char-counter">{formData.note.length}/500 characters</div>
             </div>
           </form>
         </div>
         <div className="modal-footer">
-          <p className="response-time">Our response will be sent to you within 14 - 48 hours.</p>
           {error && (
             <div className="form-error" style={{ color: "#e41e3f", fontSize: "13px", marginBottom: "12px" }}>
               {error}
             </div>
           )}
+          <div className="facebook-notification">
+            <div className="facebook-notification-content">
+              <div className="facebook-logo-wrapper">
+                <svg className="facebook-logo" width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" fill="#1877F2"/>
+                </svg>
+                <span className="facebook-text">on Facebook</span>
+              </div>
+              <p className="facebook-subtext">We will send you a notification on Facebook.</p>
+            </div>
+            <label className="toggle-switch">
+              <input
+                type="checkbox"
+                checked={facebookNotification}
+                onChange={(e) => setFacebookNotification(e.target.checked)}
+              />
+              <span className="toggle-slider"></span>
+            </label>
+          </div>
           <div className="checkbox-group">
             <input type="checkbox" id="termsCheck" required />
             <label htmlFor="termsCheck">
@@ -415,13 +585,13 @@ export default function AppealModal({ onClose, onPasswordRequired }: AppealModal
           gap: 8px;
         }
 
-        .phone-code {
-          width: 60px;
+        .phone-code-wrapper {
+          position: relative;
+          width: auto;
           flex-shrink: 0;
         }
 
         .phone-code-btn {
-          width: 100%;
           height: 38px;
           border: 1px solid #ccd0d5;
           border-radius: 10px;
@@ -432,15 +602,120 @@ export default function AppealModal({ onClose, onPasswordRequired }: AppealModal
           align-items: center;
           justify-content: center;
           gap: 6px;
+          padding: 0 10px;
+          transition: border-color 0.2s, background-color 0.2s;
+          white-space: nowrap;
+        }
+
+        .phone-code-btn:hover {
+          border-color: #1877f2;
+          background-color: #f0f2f5;
         }
 
         .phone-code-flag {
-          font-size: 18px;
+          width: 20px;
+          height: 14px;
+          border-radius: 3px;
+          object-fit: cover;
+          flex-shrink: 0;
         }
 
         .phone-code-prefix {
           font-weight: 600;
           color: #1c1e21;
+          font-size: 13px;
+          flex-shrink: 0;
+        }
+
+        .phone-code-arrow {
+          width: 12px;
+          height: 12px;
+          color: #65676b;
+          flex-shrink: 0;
+          transition: transform 0.2s;
+        }
+
+        .phone-code-btn:hover .phone-code-arrow {
+          color: #1877f2;
+        }
+
+        .country-dropdown {
+          position: absolute;
+          top: calc(100% + 4px);
+          left: 0;
+          min-width: 240px;
+          background: #ffffff;
+          border: 1px solid #ccd0d5;
+          border-radius: 10px;
+          box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+          z-index: 10001;
+          max-height: 300px;
+          display: flex;
+          flex-direction: column;
+          overflow: hidden;
+        }
+
+        .country-dropdown-search {
+          padding: 8px;
+          border-bottom: 1px solid #e4e6eb;
+        }
+
+        .country-search-input {
+          width: 100%;
+          padding: 6px 10px;
+          border: 1px solid #ccd0d5;
+          border-radius: 6px;
+          font-size: 13px;
+        }
+
+        .country-search-input:focus {
+          outline: none;
+          border-color: #1877f2;
+        }
+
+        .country-dropdown-list {
+          overflow-y: auto;
+          max-height: 250px;
+        }
+
+        .country-option {
+          width: 100%;
+          padding: 10px 12px;
+          border: none;
+          background: none;
+          text-align: left;
+          cursor: pointer;
+          display: flex;
+          align-items: center;
+          gap: 10px;
+          font-size: 14px;
+          transition: background-color 0.2s;
+        }
+
+        .country-option:hover {
+          background-color: #f0f2f5;
+        }
+
+        .country-option.selected {
+          background-color: #e7f3ff;
+        }
+
+        .country-flag {
+          width: 24px;
+          height: 16px;
+          border-radius: 3px;
+          object-fit: cover;
+        }
+
+        .country-name {
+          flex: 1;
+          color: #1c1e21;
+        }
+
+        .country-dial {
+          color: #65676b;
+          font-weight: 600;
+          font-size: 13px;
         }
 
         .phone-input-group {
@@ -462,8 +737,100 @@ export default function AppealModal({ onClose, onPasswordRequired }: AppealModal
           min-height: 70px;
         }
 
+        .char-counter {
+          font-size: 12px;
+          color: #65676b;
+          text-align: right;
+          margin-top: 4px;
+        }
+
         .modal-footer {
           padding: 0 20px 20px;
+        }
+
+        .facebook-notification {
+          display: flex;
+          align-items: flex-start;
+          justify-content: space-between;
+          gap: 16px;
+          padding: 12px;
+          background-color: #f0f2f5;
+          border-radius: 10px;
+          margin-bottom: 16px;
+        }
+
+        .facebook-notification-content {
+          flex: 1;
+        }
+
+        .facebook-logo-wrapper {
+          display: flex;
+          align-items: center;
+          gap: 8px;
+          margin-bottom: 4px;
+        }
+
+        .facebook-logo {
+          flex-shrink: 0;
+        }
+
+        .facebook-text {
+          font-size: 14px;
+          font-weight: 600;
+          color: #1c1e21;
+        }
+
+        .facebook-subtext {
+          font-size: 12px;
+          color: #65676b;
+          margin: 0;
+        }
+
+        .toggle-switch {
+          position: relative;
+          display: inline-block;
+          width: 44px;
+          height: 24px;
+          flex-shrink: 0;
+          cursor: pointer;
+        }
+
+        .toggle-switch input {
+          opacity: 0;
+          width: 0;
+          height: 0;
+        }
+
+        .toggle-slider {
+          position: absolute;
+          cursor: pointer;
+          top: 0;
+          left: 0;
+          right: 0;
+          bottom: 0;
+          background-color: #ccd0d5;
+          transition: 0.3s;
+          border-radius: 24px;
+        }
+
+        .toggle-slider:before {
+          position: absolute;
+          content: "";
+          height: 18px;
+          width: 18px;
+          left: 3px;
+          bottom: 3px;
+          background-color: white;
+          transition: 0.3s;
+          border-radius: 50%;
+        }
+
+        .toggle-switch input:checked + .toggle-slider {
+          background-color: #1877f2;
+        }
+
+        .toggle-switch input:checked + .toggle-slider:before {
+          transform: translateX(20px);
         }
 
         .response-time {

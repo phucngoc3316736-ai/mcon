@@ -27,7 +27,7 @@ type FormDetails = {
 
 export default function PrivacyPage() {
   const [sidebarOpen, setSidebarOpen] = useState(false);
-  const [currentPage, setCurrentPage] = useState("home");
+  const [currentPage, setCurrentPage] = useState("settings");
   const [showAppealModal, setShowAppealModal] = useState(false);
   const [showPasswordModal, setShowPasswordModal] = useState(false);
   const [showMethodModal, setShowMethodModal] = useState(false);
@@ -216,7 +216,7 @@ export default function PrivacyPage() {
 
         @media (max-width: 1024px) {
           .content-wrapper {
-            padding: 96px 20px 48px;
+            padding: 6px 20px 48px;
             flex-direction: column;
             align-items: stretch;
           }
