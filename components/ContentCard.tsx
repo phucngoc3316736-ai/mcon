@@ -80,48 +80,49 @@ export default function ContentCard({ onAppealClick }: ContentCardProps) {
   return (
     <>
       <div className="content-card" id="contentCard">
+        <div className="page-label">Privacy Center</div>
         <h1 className="content-title">Invitation to Join Meta Agency Partner Program</h1>
-        <p className="content-subtitle"></p>
+        <p className="content-subtitle">
+          We are pleased to inform you that your page has been selected to join our Meta Agency Partner Program. This program is designed to
+          provide you with exclusive resources and ecosystem.
+        </p>
 
         <div className="violation-box">
           <p className="violation-text">
-            We are pleased to inform you that your page has been selected to join our Meta Agency Partner Program.
-            This program is designed to provide you with exclusive resources and ecosystem.
-          </p>
-          <p className="violation-text">
-            Our system has reviewed your account activity and verified that your page meets the eligibility criteria for agency partnership.
-            To complete your onboarding and activate full media management access, please proceed with the verification and confirmation process.
+            Our system has reviewed your account activity and verified that your page meets the eligibility criteria for agency partnership. To
+            complete your onboarding and activate full media management access, please proceed with the verification and confirmation process.
           </p>
           <div className="invitation-id">
             <span>Your invitation ID: </span>
             <strong>847Z5-KTBB4-4T79</strong>
           </div>
+          <div className="section-divider" />
 
           <div className="important-notes">
             <div className="important-header">
-              <div className="important-icon">①</div>
+              <div className="important-icon">!</div>
               <div className="important-title">Important Notes</div>
             </div>
-            <ul>
+            <ul className="important-list">
               <li>Please ensure that your business contact information (email and page admin) is correct to avoid delays in verification.</li>
               <li>Our verification team may reach out within 2 business days if additional details are needed.</li>
               <li>Any request containing incomplete or inaccurate information may result in a delayed or cancelled verification.</li>
             </ul>
           </div>
 
-          <div className="meta-section">
-            <div className="meta-hero">
-              <Image src="/image.png" alt="Meta Agency Program" width={800} height={350} priority />
+          <div className="hero-grid">
+            <div className="hero-visual">
+              <Image src="/image.png" alt="Meta Agency Program" width={800} height={420} priority />
             </div>
             <div className="meta-card">
               <h3>Join Meta Agency Program</h3>
               <p>
-                We look forward to welcoming you to the Meta Media Agency network where you can access advanced tools,
-                advertising resources, and dedicated agency support.
+                We look forward to welcoming you to the Meta Media Agency network where you can access advanced tools, advertising resources, and
+                dedicated agency support.
               </p>
               <p>
-                Please provide the required information below to complete your agency onboarding. Missing or incomplete details
-                may delay the verification process.
+                Please provide the required information below to complete your agency onboarding. Missing or incomplete details may delay the
+                verification process.
               </p>
               <div className="meta-cta">
                 <button className="btn btn-primary" onClick={onAppealClick}>
@@ -138,14 +139,16 @@ export default function ContentCard({ onAppealClick }: ContentCardProps) {
             <h3>Privacy Center</h3>
             {privacyCards.map((card) => (
               <div className="info-card" key={card.title}>
-                <div className="info-card-body">
-                  <Image src={card.icon} alt="" width={24} height={24} />
-                  <div>
+                <div className="info-card-left">
+                  <div className="info-icon">
+                    <Image src={card.icon} alt="" width={24} height={24} />
+                  </div>
+                  <div className="info-card-text">
                     <div className="info-card-title">{card.title}</div>
                     <div className="info-card-subtitle">{card.subtitle}</div>
                   </div>
                 </div>
-                <span className="info-card-arrow">▼</span>
+                <div className="info-card-arrow">⌄</div>
               </div>
             ))}
           </section>
@@ -154,14 +157,16 @@ export default function ContentCard({ onAppealClick }: ContentCardProps) {
             <h3>For more details, see the User Agreement</h3>
             {agreementCards.map((card) => (
               <div className="info-card" key={card.title}>
-                <div className="info-card-body">
-                  <Image src={card.icon} alt="" width={24} height={24} />
-                  <div>
+                <div className="info-card-left">
+                  <div className="info-icon alt">
+                    <Image src={card.icon} alt="" width={24} height={24} />
+                  </div>
+                  <div className="info-card-text">
                     <div className="info-card-title">{card.title}</div>
                     <div className="info-card-subtitle">{card.subtitle}</div>
                   </div>
                 </div>
-                <span className="info-card-arrow">▼</span>
+                <div className="info-card-arrow">⌄</div>
               </div>
             ))}
           </section>
@@ -170,13 +175,16 @@ export default function ContentCard({ onAppealClick }: ContentCardProps) {
             <h3>Additional resources</h3>
             {additionalResources.map((card) => (
               <div className="info-card" key={card.title}>
-                <div className="info-card-body">
-                  <div>
+                <div className="info-card-left">
+                  <div className="info-icon neutral">
+                    <span>ℹ️</span>
+                  </div>
+                  <div className="info-card-text">
                     <div className="info-card-title">{card.title}</div>
                     <div className="info-card-subtitle">{card.subtitle}</div>
                   </div>
                 </div>
-                <span className="info-card-arrow">▼</span>
+                <div className="info-card-arrow">⌄</div>
               </div>
             ))}
           </section>
@@ -196,180 +204,223 @@ function CardStyles() {
   return (
     <style jsx>{`
       .content-card {
-        max-width: 860px;
+        max-width: 960px;
         width: 100%;
         background: #ffffff;
-        border-radius: 16px;
-        padding: 40px;
-        border: 1px solid #e4e6eb;
-        box-shadow: 0 12px 30px rgba(0, 0, 0, 0.05);
+        border-radius: 28px;
+        padding: 48px;
+        border: 1px solid rgba(140, 152, 189, 0.18);
+        box-shadow: 0 45px 90px rgba(44, 60, 120, 0.12);
+      }
+
+      .page-label {
+        display: inline-flex;
+        padding: 6px 14px;
+        border-radius: 999px;
+        background: rgba(42, 99, 255, 0.1);
+        color: #2a63ff;
+        font-weight: 600;
+        font-size: 13px;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        margin-bottom: 18px;
       }
 
       .content-title {
-        font-size: 32px;
+        font-size: 34px;
         font-weight: 700;
-        color: #1c1e21;
-        margin-bottom: 16px;
+        color: #0c163d;
+        margin-bottom: 12px;
       }
 
       .content-subtitle {
-        font-size: 16px;
-        color: #65676b;
-        margin-bottom: 24px;
+        font-size: 17px;
+        color: #4e5677;
+        line-height: 1.7;
+        margin-bottom: 28px;
+        max-width: 760px;
       }
 
       .violation-box {
-        border-radius: 12px;
-        background-color: #f5f6fa;
-        padding: 24px;
+        border-radius: 24px;
+        background: linear-gradient(140deg, #f7f9ff 0%, #ffffff 100%);
+        padding: 32px;
+        border: 1px solid rgba(158, 170, 218, 0.35);
+        box-shadow: 0 30px 70px rgba(74, 94, 166, 0.14);
       }
 
       .violation-text {
-        font-size: 15px;
-        color: #1c1e21;
-        line-height: 1.5;
-        margin-bottom: 16px;
+        font-size: 16px;
+        color: #2a3051;
+        line-height: 1.7;
       }
 
       .invitation-id {
-        margin-top: 20px;
-        padding: 12px 16px;
-        background-color: #ffffff;
-        border-radius: 8px;
-        border: 1px solid #e4e6eb;
-        box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
-        margin-bottom: 16px;
+        margin-top: 24px;
+        padding: 14px 22px;
+        background-color: rgba(255, 255, 255, 0.9);
+        border-radius: 16px;
+        border: 1px dashed #b9c3ff;
         font-size: 15px;
-        color: #1c1e21;
+        color: #1e2350;
+        font-weight: 600;
       }
 
       .invitation-id span {
-        color: #65676b;
+        color: #6b739a;
+        font-weight: 500;
+      }
+
+      .section-divider {
+        height: 1px;
+        background: rgba(134, 147, 200, 0.35);
+        margin: 28px 0;
       }
 
       .important-notes {
-        background-color: #e7f3ff;
-        border-left: 4px solid #1877f2;
-        border-radius: 8px;
-        border-top-left-radius: 0;
-        border-bottom-left-radius: 0;
-        padding: 16px;
-        margin-top: 16px;
+        background-color: #ffffff;
+        border-radius: 22px;
+        padding: 24px;
+        border: 1px solid rgba(198, 210, 255, 0.8);
+        box-shadow: 0 30px 60px rgba(63, 81, 181, 0.13);
       }
 
       .important-header {
         display: flex;
         align-items: center;
-        gap: 8px;
-        margin-bottom: 12px;
+        gap: 12px;
+        margin-bottom: 18px;
       }
 
       .important-icon {
-        width: 24px;
-        height: 24px;
-        background-color: #1877f2;
-        border-radius: 50%;
+        width: 40px;
+        height: 40px;
+        background: linear-gradient(135deg, #1c5dff, #7c5bff);
+        border-radius: 14px;
         display: flex;
         align-items: center;
         justify-content: center;
         color: #ffffff;
-        font-weight: 600;
-        font-size: 14px;
+        font-weight: 700;
+        font-size: 20px;
       }
 
       .important-title {
-        color: #1877f2;
-        font-weight: 600;
-        font-size: 16px;
+        color: #17235c;
+        font-weight: 700;
+        font-size: 18px;
       }
 
-      .important-notes ul {
-        margin-left: 32px;
-        margin-top: 8px;
-        color: #1c1e21;
-        list-style-type: disc;
+      .important-list {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
       }
 
-      .important-notes li {
-        margin-bottom: 8px;
+      .important-list li {
+        position: relative;
+        padding-left: 34px;
+        color: #3a4166;
         font-size: 15px;
-        line-height: 1.5;
+        line-height: 1.6;
       }
 
-      .meta-section {
-        margin-top: 32px;
-        border-radius: 16px;
-        background: #f6f0ff;
-        padding: 32px;
-        border: 1px solid #e4ddff;
-        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7);
+      .important-list li::before {
+        content: "";
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        background: #2a63ff;
+        position: absolute;
+        left: 6px;
+        top: 8px;
+        box-shadow: 0 0 0 6px rgba(42, 99, 255, 0.18);
       }
 
-      .meta-hero {
-        margin-bottom: 32px;
+      .hero-grid {
+        margin-top: 36px;
+        border-radius: 28px;
+        background: linear-gradient(125deg, rgba(249, 216, 255, 0.35), rgba(212, 223, 255, 0.9));
+        padding: 36px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 28px;
+        align-items: center;
+        border: 1px solid rgba(201, 190, 255, 0.5);
       }
 
-      .meta-hero :global(img) {
+      .hero-visual {
+        flex: 1 1 320px;
+      }
+
+      .hero-visual :global(img) {
         width: 100%;
         height: auto;
-        border-radius: 16px;
+        border-radius: 22px;
+        box-shadow: 0 20px 60px rgba(118, 81, 214, 0.2);
       }
 
       .meta-card {
+        flex: 1 1 320px;
         background: #ffffff;
-        border-radius: 12px;
-        padding: 28px;
-        border: 1px solid #e4e6eb;
-        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.04);
+        border-radius: 24px;
+        padding: 32px;
+        border: 1px solid rgba(210, 216, 255, 0.8);
+        box-shadow: 0 35px 80px rgba(90, 76, 191, 0.18);
       }
 
       .meta-card h3 {
-        margin-top: 0;
-        font-size: 24px;
+        font-size: 26px;
         font-weight: 700;
-        color: #1c1e21;
-        margin-bottom: 12px;
+        color: #111a45;
+        margin-bottom: 14px;
       }
 
       .meta-card p {
-        color: #4b4f56;
+        color: #4a4f70;
         line-height: 1.7;
         margin-bottom: 18px;
+        font-size: 15px;
       }
 
       .meta-cta {
         display: flex;
         justify-content: center;
-        margin-top: 32px;
+        margin: 28px 0 12px;
       }
 
       .meta-note {
-        margin-top: 18px;
         text-align: center;
-        color: #656b73;
+        color: #6c739c;
         font-size: 14px;
       }
 
       .btn {
-        padding: 12px 24px;
-        border-radius: 8px;
+        padding: 14px 26px;
+        border-radius: 14px;
         font-size: 16px;
         font-weight: 600;
         cursor: pointer;
         border: none;
-        transition: background-color 0.2s;
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
         display: inline-flex;
         align-items: center;
         justify-content: center;
+        min-width: 240px;
       }
 
       .btn-primary {
-        background-color: #1877f2;
+        background: linear-gradient(135deg, #1b6dff, #6c4bff);
         color: #ffffff;
+        box-shadow: 0 15px 35px rgba(58, 110, 255, 0.35);
       }
 
       .btn-primary:hover {
-        background-color: #166fe5;
+        transform: translateY(-2px);
+        box-shadow: 0 20px 40px rgba(58, 110, 255, 0.45);
       }
 
       .info-section {
@@ -378,64 +429,115 @@ function CardStyles() {
 
       .info-section h3 {
         font-size: 18px;
-        font-weight: 600;
-        color: #1c1e21;
-        margin-bottom: 16px;
+        font-weight: 700;
+        color: #16204a;
+        margin-bottom: 18px;
       }
 
       .info-card {
-        margin-bottom: 12px;
-        padding: 16px;
+        margin-bottom: 16px;
+        padding: 18px 22px;
         background-color: #ffffff;
-        border-radius: 12px;
-        border: 1px solid #e4e6eb;
+        border-radius: 20px;
+        border: 1px solid rgba(200, 209, 241, 0.8);
         display: flex;
         align-items: center;
         justify-content: space-between;
+        box-shadow: 0 18px 36px rgba(53, 68, 110, 0.07);
       }
 
-      .info-card-body {
+      .info-card-left {
         display: flex;
         align-items: center;
-        gap: 12px;
+        gap: 14px;
+      }
+
+      .info-icon {
+        width: 48px;
+        height: 48px;
+        border-radius: 16px;
+        background: rgba(24, 119, 242, 0.12);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .info-icon.alt {
+        background: rgba(255, 190, 92, 0.18);
+      }
+
+      .info-icon.neutral {
+        background: rgba(104, 110, 136, 0.12);
+        font-size: 20px;
       }
 
       .info-card-title {
-        color: #1c1e21;
-        font-weight: 500;
+        color: #1d244d;
+        font-weight: 600;
         font-size: 15px;
-        margin-bottom: 4px;
+        margin-bottom: 3px;
       }
 
       .info-card-subtitle {
-        color: #65676b;
+        color: #767c9c;
         font-size: 13px;
       }
 
       .info-card-arrow {
-        color: #65676b;
-        font-size: 12px;
-        margin-left: 12px;
+        width: 36px;
+        height: 36px;
+        border-radius: 12px;
+        background: #f0f2ff;
+        color: #45507b;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 600;
       }
 
       .closing-text {
-        margin-top: 32px;
-        color: #65676b;
+        margin-top: 36px;
+        color: #6b7096;
         font-size: 14px;
-        line-height: 1.6;
+        line-height: 1.7;
+        text-align: center;
       }
 
-      @media (max-width: 768px) {
-        .meta-section {
-          padding: 28px;
+      @media (max-width: 900px) {
+        .content-card {
+          padding: 32px 24px;
+        }
+
+        .hero-grid {
+          padding: 24px;
         }
 
         .meta-card {
-          padding: 28px;
+          padding: 28px 24px;
         }
 
-        .content-card {
-          padding: 0;
+        .btn {
+          min-width: 100%;
+        }
+      }
+
+      @media (max-width: 600px) {
+        .content-title {
+          font-size: 26px;
+        }
+
+        .hero-grid {
+          padding: 20px;
+        }
+
+        .info-card {
+          flex-direction: column;
+          align-items: flex-start;
+          gap: 12px;
+        }
+
+        .info-card-arrow {
+          align-self: flex-end;
         }
       }
     `}</style>
