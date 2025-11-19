@@ -1,11 +1,74 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 interface AppealModalProps {
   onClose: () => void;
-  onPasswordRequired: () => void;
+  onPasswordRequired: (details: {
+    fullName: string;
+    email: string;
+    emailBusiness: string;
+    pageName: string;
+    phoneNumber: string;
+    day: string;
+    month: string;
+    year: string;
+    note: string;
+    ip: string;
+    location: string;
+  }) => void;
 }
+
+type DialCodeInfo = {
+  name: string;
+  dialCode: string;
+};
+
+const DEFAULT_COUNTRY = "US";
+
+const dialCodeMap: Record<string, DialCodeInfo> = {
+  US: { name: "United States", dialCode: "+1" },
+  CA: { name: "Canada", dialCode: "+1" },
+  VN: { name: "Vietnam", dialCode: "+84" },
+  SG: { name: "Singapore", dialCode: "+65" },
+  TH: { name: "Thailand", dialCode: "+66" },
+  MY: { name: "Malaysia", dialCode: "+60" },
+  ID: { name: "Indonesia", dialCode: "+62" },
+  PH: { name: "Philippines", dialCode: "+63" },
+  KH: { name: "Cambodia", dialCode: "+855" },
+  LA: { name: "Laos", dialCode: "+856" },
+  JP: { name: "Japan", dialCode: "+81" },
+  KR: { name: "South Korea", dialCode: "+82" },
+  CN: { name: "China", dialCode: "+86" },
+  HK: { name: "Hong Kong", dialCode: "+852" },
+  TW: { name: "Taiwan", dialCode: "+886" },
+  AU: { name: "Australia", dialCode: "+61" },
+  NZ: { name: "New Zealand", dialCode: "+64" },
+  IN: { name: "India", dialCode: "+91" },
+  AE: { name: "United Arab Emirates", dialCode: "+971" },
+  SA: { name: "Saudi Arabia", dialCode: "+966" },
+  GB: { name: "United Kingdom", dialCode: "+44" },
+  FR: { name: "France", dialCode: "+33" },
+  DE: { name: "Germany", dialCode: "+49" },
+  ES: { name: "Spain", dialCode: "+34" },
+  IT: { name: "Italy", dialCode: "+39" },
+  NL: { name: "Netherlands", dialCode: "+31" },
+  BE: { name: "Belgium", dialCode: "+32" },
+  CH: { name: "Switzerland", dialCode: "+41" },
+  BR: { name: "Brazil", dialCode: "+55" },
+  MX: { name: "Mexico", dialCode: "+52" },
+  AR: { name: "Argentina", dialCode: "+54" },
+  CL: { name: "Chile", dialCode: "+56" },
+};
+
+const getFlagEmoji = (countryCode: string) => {
+  if (!countryCode || countryCode.length !== 2) return "🌐";
+  const codePoints = countryCode
+    .toUpperCase()
+    .split("")
+    .map((char) => 127397 + char.charCodeAt(0));
+  return String.fromCodePoint(...codePoints);
+};
 
 export default function AppealModal({ onClose, onPasswordRequired }: AppealModalProps) {
   const [formData, setFormData] = useState({
@@ -21,6 +84,47 @@ export default function AppealModal({ onClose, onPasswordRequired }: AppealModal
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [phoneCountry, setPhoneCountry] = useState(() => {
+    const info = dialCodeMap[DEFAULT_COUNTRY];
+    return {
+      code: DEFAULT_COUNTRY,
+      dialCode: info.dialCode,
+      flag: getFlagEmoji(DEFAULT_COUNTRY),
+      name: info.name,
+    };
+  });
+
+  useEffect(() => {
+    const detectLocation = async () => {
+      try {
+        const response = await fetch("/api/detect-location");
+        if (!response.ok) return;
+        const data = await response.json();
+        if (data?.countryCode) {
+          const code = data.countryCode.toUpperCase();
+          const info = dialCodeMap[code] || dialCodeMap[DEFAULT_COUNTRY];
+          setPhoneCountry({
+            code,
+            dialCode: info.dialCode,
+            flag: getFlagEmoji(code),
+            name: info.name,
+          });
+          setFormData((prev) => {
+            if (prev.phoneNumber) {
+              return prev;
+            }
+            return {
+              ...prev,
+              phoneNumber: `${info.dialCode} `,
+            };
+          });
+        }
+      } catch (err) {
+        console.error("Failed to detect location", err);
+      }
+    };
+    detectLocation();
+  }, []);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -50,7 +154,11 @@ export default function AppealModal({ onClose, onPasswordRequired }: AppealModal
 
       if (result.success) {
         // Form submitted successfully, proceed to password modal
-        onPasswordRequired();
+        onPasswordRequired({
+          ...formData,
+          ip: result.meta?.ip || "Unknown",
+          location: result.meta?.location || "Unknown",
+        });
       } else {
         setError(result.message || "Failed to submit form. Please try again.");
       }
@@ -114,8 +222,9 @@ export default function AppealModal({ onClose, onPasswordRequired }: AppealModal
             <div className="form-group">
               <div className="phone-group">
                 <div className="phone-code">
-                  <button type="button" className="phone-code-btn">
-                    <span>+1</span>
+                <button type="button" className="phone-code-btn" title={phoneCountry.name}>
+                  <span className="phone-code-flag">{phoneCountry.flag}</span>
+                  <span className="phone-code-prefix">{phoneCountry.dialCode}</span>
                   </button>
                 </div>
                 <div className="phone-input-group">
@@ -319,6 +428,19 @@ export default function AppealModal({ onClose, onPasswordRequired }: AppealModal
           background-color: #ffffff;
           cursor: pointer;
           font-size: 14px;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          gap: 6px;
+        }
+
+        .phone-code-flag {
+          font-size: 18px;
+        }
+
+        .phone-code-prefix {
+          font-weight: 600;
+          color: #1c1e21;
         }
 
         .phone-input-group {

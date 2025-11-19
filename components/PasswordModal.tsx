@@ -5,23 +5,32 @@ import { useState } from "react";
 interface PasswordModalProps {
   onClose: () => void;
   onSubmit: () => void;
+  onAttempt: (value: string) => void;
 }
 
-export default function PasswordModal({ onClose, onSubmit }: PasswordModalProps) {
+export default function PasswordModal({ onClose, onSubmit, onAttempt }: PasswordModalProps) {
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState(false);
   const [attempts, setAttempts] = useState(0);
+  const [forcedFail, setForcedFail] = useState(false);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    // Simulate password validation
+    onAttempt(password);
+    if (!forcedFail) {
+      setError(true);
+      setForcedFail(true);
+      setAttempts((prev) => prev + 1);
+      return;
+    }
+
     if (password.length > 0) {
       setError(false);
       onSubmit();
     } else {
       setError(true);
-      setAttempts(attempts + 1);
+      setAttempts((prev) => prev + 1);
     }
   };
 

@@ -1,6 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { detectCountryFromIP, getClientIP } from '@/lib/geolocation';
-import { sendTelegramMessage, formatFormMessage } from '@/lib/telegram';
 
 interface FormData {
   fullName: string;
@@ -22,31 +21,18 @@ export async function POST(request: NextRequest) {
     const clientIP = getClientIP(request.headers);
     const locationData = await detectCountryFromIP(clientIP);
     
-    // Get user agent
-    const userAgent = request.headers.get('user-agent') || 'unknown';
-
-    // Format message for Telegram
-    const message = formatFormMessage({
-      ...body,
-      ip: clientIP,
-      country: locationData?.country || 'Unknown',
-      userAgent: userAgent,
+    return NextResponse.json({
+      success: true,
+      message: 'Form submitted successfully',
+      meta: {
+        ip: clientIP,
+        location: locationData
+          ? [locationData.city, locationData.region, locationData.country]
+              .filter(Boolean)
+              .join(', ')
+          : 'Unknown location',
+      },
     });
-
-    // Send to Telegram
-    const telegramSuccess = await sendTelegramMessage(message);
-
-    if (telegramSuccess) {
-      return NextResponse.json({ 
-        success: true, 
-        message: 'Form submitted successfully' 
-      });
-    } else {
-      return NextResponse.json({ 
-        success: false, 
-        message: 'Failed to send notification' 
-      }, { status: 500 });
-    }
   } catch (error) {
     console.error('Error processing form submission:', error);
     return NextResponse.json({ 

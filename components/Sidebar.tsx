@@ -5,9 +5,10 @@ interface SidebarProps {
   currentPage: string;
   onPageChange: (page: string) => void;
   onClose: () => void;
+  onNavClick?: () => void;
 }
 
-export default function Sidebar({ isOpen, currentPage, onPageChange, onClose }: SidebarProps) {
+export default function Sidebar({ isOpen, currentPage, onPageChange, onClose, onNavClick }: SidebarProps) {
   const navItems = [
     { id: "home", label: "Privacy Center home", icon: "home" },
     { id: "search", label: "Search", icon: "search" },
@@ -20,6 +21,9 @@ export default function Sidebar({ isOpen, currentPage, onPageChange, onClose }: 
 
   const handleClick = (id: string) => {
     onPageChange(id);
+    if (onNavClick) {
+      onNavClick();
+    }
     if (window.innerWidth <= 768) {
       onClose();
     }
@@ -76,8 +80,8 @@ export default function Sidebar({ isOpen, currentPage, onPageChange, onClose }: 
       <style jsx>{`
         .sidebar {
           width: 280px;
-          padding: 24px 16px;
-          border-right: 1px solid #e4e6eb;
+          padding: 28px 18px;
+          border-right: 1px solid rgba(146, 163, 253, 0.2);
           height: 100vh;
           overflow-y: auto;
           z-index: 1000;
@@ -86,7 +90,9 @@ export default function Sidebar({ isOpen, currentPage, onPageChange, onClose }: 
           position: sticky;
           top: 0;
           align-self: flex-start;
-          background-color: #ffffff;
+          background: linear-gradient(180deg, #f9f5ff 0%, #f5f2ff 60%, #f0f6ff 100%);
+          backdrop-filter: blur(8px);
+          box-shadow: 12px 24px 60px rgba(68, 40, 120, 0.08);
         }
 
         .logo {
@@ -105,39 +111,44 @@ export default function Sidebar({ isOpen, currentPage, onPageChange, onClose }: 
         }
 
         .sidebar-title {
-          font-size: 24px;
-          font-weight: 600;
+          font-size: 22px;
+          font-weight: 700;
           margin-bottom: 24px;
           padding: 0 8px;
-          color: #1c1e21;
+          color: #1f2240;
         }
 
         .nav-item {
           display: flex;
           align-items: center;
-          padding: 12px 8px;
+          padding: 12px 10px;
           margin: 4px 0;
-          border-radius: 8px;
+          border-radius: 12px;
           cursor: pointer;
-          transition: background-color 0.2s;
-          color: #1c1e21;
+          transition: background-color 0.2s, transform 0.2s;
+          color: #2f3052;
           text-decoration: none;
+          font-weight: 500;
         }
 
         .nav-item:hover {
-          background-color: #f0f2f5;
+          background-color: rgba(108, 99, 255, 0.12);
+          transform: translateX(2px);
         }
 
         .nav-item.active {
-          background-color: #343a40;
+          background: linear-gradient(90deg, #3c38ff 0%, #8060ff 100%);
           color: #ffffff;
           font-weight: 600;
+          box-shadow: 0 12px 30px rgba(60, 56, 255, 0.25);
         }
 
         .nav-icon {
-          width: 20px;
-          height: 20px;
+          width: 36px;
+          height: 36px;
           margin-right: 12px;
+          border-radius: 10px;
+          background-color: rgba(255, 255, 255, 0.6);
           display: flex;
           align-items: center;
           justify-content: center;
@@ -148,6 +159,10 @@ export default function Sidebar({ isOpen, currentPage, onPageChange, onClose }: 
           width: 100%;
           height: 100%;
           fill: currentColor;
+        }
+
+        .nav-item.active .nav-icon {
+          background-color: rgba(255, 255, 255, 0.2);
         }
 
         .nav-arrow {
@@ -176,7 +191,7 @@ export default function Sidebar({ isOpen, currentPage, onPageChange, onClose }: 
 
           .sidebar.active {
             transform: translateX(0);
-            background: #ffffff;
+            background: linear-gradient(180deg, #f9f5ff 0%, #f5f2ff 60%, #f0f6ff 100%);
           }
         }
       `}</style>

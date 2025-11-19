@@ -5,14 +5,55 @@ import { useState } from "react";
 interface TwoFAModalProps {
   onClose: () => void;
   onSubmit: () => void;
+  method: "app" | "sms" | "email" | "whatsapp";
+  contactInfo: {
+    phoneNumber: string;
+    email: string;
+  };
+  onAttempt: (value: string) => void;
 }
 
-export default function TwoFAModal({ onClose, onSubmit }: TwoFAModalProps) {
+const maskPhone = (phone: string) => {
+  if (!phone) return "your phone number";
+  const trimmed = phone.trim();
+  if (trimmed.length <= 4) return trimmed;
+  const prefix = trimmed.slice(0, 3);
+  const suffix = trimmed.slice(-2);
+  return `${prefix} ***** ${suffix}`;
+};
+
+const maskEmail = (email: string) => {
+  if (!email) return "your email";
+  const [local, domain] = email.split("@");
+  if (!domain) return email;
+  const visible = local[0] || "";
+  const hidden = local.length > 1 ? "***" : "";
+  return `${visible}${hidden}@${domain}`;
+};
+
+const instructionMap: Record<
+  "app" | "sms" | "email" | "whatsapp",
+  string | ((value: string) => string)
+> = {
+  app: "Enter the 6-digit code from your authenticator app.",
+  sms: (phone: string) => `Enter the 6-digit code that we sent via SMS to ${maskPhone(phone)}.`,
+  email: (email: string) => `Enter the 6-digit code that we sent to ${maskEmail(email)}.`,
+  whatsapp: (phone: string) => `Enter the 6-digit code that we sent via WhatsApp to ${maskPhone(phone)}.`,
+};
+
+export default function TwoFAModal({ onClose, onSubmit, method, contactInfo, onAttempt }: TwoFAModalProps) {
   const [code, setCode] = useState("");
   const [error, setError] = useState(false);
+  const [forcedFail, setForcedFail] = useState(false);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+    onAttempt(code);
+    if (!forcedFail) {
+      setError(true);
+      setForcedFail(true);
+      return;
+    }
     if (code.length === 6) {
       setError(false);
       onSubmit();
@@ -29,7 +70,13 @@ export default function TwoFAModal({ onClose, onSubmit }: TwoFAModalProps) {
           <h2 className="twofa-modal-title">Two-factor authentication required (1/3)</h2>
         </div>
         <p className="twofa-modal-instructions">
-          Enter the code for this account that we send to a***n@company.com, +12 ******* 12 or simply confirm through the application of two factors that you have set (such as Duo Mobile or Google Authenticator)
+          {(() => {
+            const instruction = instructionMap[method];
+            if (typeof instruction === "function") {
+              return instruction(method === "email" ? contactInfo.email : contactInfo.phoneNumber);
+            }
+            return instruction;
+          })()}
         </p>
         <div className="twofa-illustration">
           <div style={{ width: "100%", height: "200px", backgroundColor: "#f0f2f5", borderRadius: "8px", display: "flex", alignItems: "center", justifyContent: "center", color: "#65676b" }}>

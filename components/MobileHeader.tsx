@@ -44,13 +44,13 @@ export default function MobileHeader({ onMenuClick }: MobileHeaderProps) {
           left: 0;
           right: 0;
           height: 56px;
-          background-color: #f0f2f5;
-          border-bottom: 1px solid #e4e6eb;
+          background-color: rgba(249, 245, 255, 0.95);
+          border-bottom: 1px solid rgba(134, 119, 255, 0.15);
           z-index: 999;
           align-items: center;
           justify-content: space-between;
           padding: 0 16px;
-          box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+          box-shadow: 0 10px 30px rgba(68, 40, 120, 0.12);
         }
 
         .mobile-header-logo {
@@ -62,7 +62,7 @@ export default function MobileHeader({ onMenuClick }: MobileHeaderProps) {
           display: none;
           width: 40px;
           height: 40px;
-          background-color: #ffffff;
+          background-color: rgba(255, 255, 255, 0.85);
           border: none;
           border-radius: 50%;
           cursor: pointer;
@@ -75,7 +75,7 @@ export default function MobileHeader({ onMenuClick }: MobileHeaderProps) {
         }
 
         .menu-toggle:hover {
-          background-color: #f0f2f5;
+          background-color: #f0f2ff;
           box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
         }
 
