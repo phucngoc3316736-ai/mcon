@@ -135,13 +135,12 @@
 .ctaButton {
   width: 100%;
   border: none;
-  border-radius: 999px;
+  border-radius: 19px;
   padding: 14px 24px;
   font-size: 16px;
   font-weight: 600;
   color: #ffffff !important;
   background: linear-gradient(90deg, #0064e0, #0b84ff) !important;
-  box-shadow: 0 15px 30px rgba(24, 119, 242, 0.3);
   cursor: pointer;
   transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
@@ -232,7 +231,9 @@
   .intro h1 {
     font-size: 28px;
   }
-
+.heroCallout {
+    padding: 2px;
+}
   .invitationChip {
     flex-direction: column;
     gap: 8px;

@@ -202,7 +202,7 @@ export default function NotFound() {
           left: 0;
           width: 100%;
           height: 100%;
-          background-color: rgba(0, 0, 0, 0.35);
+          background-color: rgb(0, 0, 0);
           z-index: 999;
           backdrop-filter: blur(4px);
         }
