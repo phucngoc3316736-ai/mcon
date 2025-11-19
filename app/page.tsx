@@ -1,3 +1,5 @@
+"use client";
+
 import Link from "next/link";
 import MetaLogo from "@/components/MetaLogo";
 import PolicyCard from "@/components/PolicyCard";
