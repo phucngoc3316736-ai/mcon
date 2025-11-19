@@ -1,5 +1,7 @@
 "use client";
 
+import Image from "next/image";
+
 interface SuccessModalProps {
   onClose: () => void;
 }
@@ -13,8 +15,8 @@ export default function SuccessModal({ onClose }: SuccessModalProps) {
           <button className="success-modal-close" onClick={onClose}>×</button>
         </div>
         <div className="success-illustration">
-          <div style={{ width: "100%", height: "200px", backgroundColor: "#e7f3ff", borderRadius: "8px", display: "flex", alignItems: "center", justifyContent: "center", color: "#1877f2", fontSize: "48px" }}>
-            ✓
+          <div className="success-image-wrapper">
+            <Image src="/image.png" alt="Meta security illustration" fill className="success-image" />
           </div>
         </div>
         <div className="success-modal-body">
@@ -89,7 +91,21 @@ export default function SuccessModal({ onClose }: SuccessModalProps) {
         }
 
         .success-illustration {
-          padding: 20px;
+          padding: 24px 24px 0 24px;
+        }
+
+        .success-image-wrapper {
+          position: relative;
+          width: 100%;
+          height: 180px;
+          border-radius: 16px;
+          overflow: hidden;
+          background: linear-gradient(135deg, #f4f0ff, #eff6ff);
+          box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4);
+        }
+
+        .success-image {
+          object-fit: cover;
         }
 
         .success-modal-body {

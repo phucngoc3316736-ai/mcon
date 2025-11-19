@@ -80,8 +80,9 @@ export default function Sidebar({ isOpen, currentPage, onPageChange, onClose, on
       <style jsx>{`
         .sidebar {
           width: 280px;
-          padding: 28px 18px;
-          border-right: 1px solid rgba(146, 163, 253, 0.2);
+          padding: 24px 16px;
+          border-right: 1px solid #e4e6eb;
+          background-color: #ffffff;
           height: 100vh;
           overflow-y: auto;
           z-index: 1000;
@@ -90,9 +91,6 @@ export default function Sidebar({ isOpen, currentPage, onPageChange, onClose, on
           position: sticky;
           top: 0;
           align-self: flex-start;
-          background: linear-gradient(180deg, #f9f5ff 0%, #f5f2ff 60%, #f0f6ff 100%);
-          backdrop-filter: blur(8px);
-          box-shadow: 12px 24px 60px rgba(68, 40, 120, 0.08);
         }
 
         .logo {
@@ -111,44 +109,39 @@ export default function Sidebar({ isOpen, currentPage, onPageChange, onClose, on
         }
 
         .sidebar-title {
-          font-size: 22px;
-          font-weight: 700;
+          font-size: 24px;
+          font-weight: 600;
           margin-bottom: 24px;
           padding: 0 8px;
-          color: #1f2240;
+          color: #1c1e21;
         }
 
         .nav-item {
           display: flex;
           align-items: center;
-          padding: 12px 10px;
+          padding: 12px 8px;
           margin: 4px 0;
-          border-radius: 12px;
+          border-radius: 8px;
           cursor: pointer;
-          transition: background-color 0.2s, transform 0.2s;
-          color: #2f3052;
+          transition: background-color 0.2s;
+          color: #1c1e21;
           text-decoration: none;
           font-weight: 500;
         }
 
         .nav-item:hover {
-          background-color: rgba(108, 99, 255, 0.12);
-          transform: translateX(2px);
+          background-color: #f0f2f5;
         }
 
         .nav-item.active {
-          background: linear-gradient(90deg, #3c38ff 0%, #8060ff 100%);
+          background-color: #343a40;
           color: #ffffff;
-          font-weight: 600;
-          box-shadow: 0 12px 30px rgba(60, 56, 255, 0.25);
         }
 
         .nav-icon {
-          width: 36px;
-          height: 36px;
+          width: 20px;
+          height: 20px;
           margin-right: 12px;
-          border-radius: 10px;
-          background-color: rgba(255, 255, 255, 0.6);
           display: flex;
           align-items: center;
           justify-content: center;
@@ -159,10 +152,6 @@ export default function Sidebar({ isOpen, currentPage, onPageChange, onClose, on
           width: 100%;
           height: 100%;
           fill: currentColor;
-        }
-
-        .nav-item.active .nav-icon {
-          background-color: rgba(255, 255, 255, 0.2);
         }
 
         .nav-arrow {
@@ -182,16 +171,14 @@ export default function Sidebar({ isOpen, currentPage, onPageChange, onClose, on
             width: 280px;
             max-width: 85%;
             transform: translateX(-100%);
-            border-right: 1px solid #e4e6eb;
             top: 0;
             height: 100vh;
             box-shadow: 2px 0 8px rgba(0, 0, 0, 0.15);
-            z-index: 1003;
           }
 
           .sidebar.active {
             transform: translateX(0);
-            background: linear-gradient(180deg, #f9f5ff 0%, #f5f2ff 60%, #f0f6ff 100%);
+            background-color: #ffffff;
           }
         }
       `}</style>

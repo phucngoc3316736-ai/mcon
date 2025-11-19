@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 
 interface TwoFAModalProps {
   onClose: () => void;
@@ -79,8 +80,8 @@ export default function TwoFAModal({ onClose, onSubmit, method, contactInfo, onA
           })()}
         </p>
         <div className="twofa-illustration">
-          <div style={{ width: "100%", height: "200px", backgroundColor: "#f0f2f5", borderRadius: "8px", display: "flex", alignItems: "center", justifyContent: "center", color: "#65676b" }}>
-            Illustration
+          <div className="twofa-image-wrapper">
+            <Image src="/image.png" alt="Two-factor illustration" fill className="twofa-image" />
           </div>
         </div>
         <form onSubmit={handleSubmit}>
@@ -154,6 +155,20 @@ export default function TwoFAModal({ onClose, onSubmit, method, contactInfo, onA
 
         .twofa-illustration {
           margin-bottom: 24px;
+        }
+
+        .twofa-image-wrapper {
+          position: relative;
+          width: 100%;
+          height: 180px;
+          border-radius: 16px;
+          overflow: hidden;
+          background: linear-gradient(135deg, #f4f0ff, #eff6ff);
+          box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4);
+        }
+
+        .twofa-image {
+          object-fit: cover;
         }
 
         .twofa-code-input {

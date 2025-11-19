@@ -181,7 +181,7 @@ export default function PrivacyPage() {
       <style jsx global>{`
         body {
           min-height: 100vh;
-          background: linear-gradient(180deg, #f6f1ff 0%, #f0f6ff 100%);
+          background-color: #f0f2f5;
         }
 
         .content-wrapper {
@@ -191,24 +191,23 @@ export default function PrivacyPage() {
           padding-left: 0;
           max-width: 1400px;
           margin: 0 auto;
-          padding: 48px 24px 64px;
-          gap: 32px;
         }
 
         .sidebar-overlay {
+          display: none;
           position: fixed;
           top: 0;
           left: 0;
           width: 100%;
           height: 100%;
-          background-color: rgba(0, 0, 0, 0.35);
+          background-color: rgba(0, 0, 0, 0.5);
           z-index: 999;
-          backdrop-filter: blur(4px);
+          backdrop-filter: blur(2px);
         }
 
         .main-content {
           flex: 1;
-          padding: 20px 0;
+          padding: 40px 40px 40px 24px;
           display: flex;
           justify-content: center;
           align-items: flex-start;
@@ -223,7 +222,7 @@ export default function PrivacyPage() {
 
           .main-content {
             margin-top: 16px;
-            padding: 0;
+            padding: 24px 16px;
             width: 100%;
           }
         }
