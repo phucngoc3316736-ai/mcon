@@ -64,7 +64,7 @@ export default function PasswordModal({ onClose, onSubmit }: PasswordModalProps)
             </button>
           </div>
           {error && (
-            <div className="password-error show">The password you've entered is incorrect.</div>
+            <div className="password-error show">The password you&#39;ve entered is incorrect.</div>
           )}
           <button type="submit" className="password-continue-btn">Continue</button>
           <a href="#" className="password-forgot-link">Forgot your password?</a>

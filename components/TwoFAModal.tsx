@@ -47,7 +47,7 @@ export default function TwoFAModal({ onClose, onSubmit }: TwoFAModalProps) {
             onChange={(e) => setCode(e.target.value.replace(/\D/g, ""))}
           />
           {error && (
-            <div className="twofa-error">The code you've entered is incorrect.</div>
+            <div className="twofa-error">The code you&#39;ve entered is incorrect.</div>
           )}
           <button type="submit" className="twofa-continue-btn">Continue</button>
         </form>

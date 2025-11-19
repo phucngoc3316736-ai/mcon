@@ -9,7 +9,7 @@ export default function Home() {
     {
       icon: "📋",
       title: "Community Standards",
-      description: "Our Community Standards outline what is and isn't allowed on Facebook. They apply around the world to all types of content.",
+      description: "Our Community Standards outline what is and isn&#39;t allowed on Facebook. They apply around the world to all types of content.",
       href: "#community-standards",
     },
     {
@@ -62,7 +62,7 @@ export default function Home() {
 
       <div className="section" id="community-standards">
         <h2>Community Standards</h2>
-        <p>Our Community Standards apply to everyone, all around the world, and to all types of content. They're designed to encourage expression and create a safe environment.</p>
+        <p>Our Community Standards apply to everyone, all around the world, and to all types of content. They&#39;re designed to encourage expression and create a safe environment.</p>
 
         <h3>Violence and Criminal Behavior</h3>
         <p>We remove content that could lead to real-world harm, including (but not limited to) physical, financial, and emotional injury. We do not allow:</p>
@@ -149,7 +149,7 @@ export default function Home() {
         <p>As described below, we collect information from and about the computers, phones, connected TVs, and other web-connected devices you use that integrate with our Products, and we combine this information across different devices you use.</p>
 
         <h3>How Do We Use This Information?</h3>
-        <p>We use the information we have (subject to choices you make) as described below and to provide and support the Meta Products and related services. Here's how:</p>
+        <p>We use the information we have (subject to choices you make) as described below and to provide and support the Meta Products and related services. Here&#39;s how:</p>
         <ul>
           <li>Provide, personalize, and improve our Products</li>
           <li>Provide measurement, analytics, and other business services</li>
@@ -212,7 +212,7 @@ export default function Home() {
           <li>Violates our Terms or Policies</li>
           <li>Violates any applicable law or regulation</li>
           <li>Is misleading, fraudulent, or illegal</li>
-          <li>Violates anyone's rights, including intellectual property rights</li>
+          <li>Violates anyone&#39;s rights, including intellectual property rights</li>
         </ul>
       </div>
 
