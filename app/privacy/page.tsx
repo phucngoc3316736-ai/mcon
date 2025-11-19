@@ -181,7 +181,7 @@ export default function PrivacyPage() {
       <style jsx global>{`
         body {
           min-height: 100vh;
-          background: radial-gradient(circle at top, #fbf4ff 0%, #eef3ff 55%, #e6ecff 100%);
+          background: #f4f5fb;
         }
 
         .content-wrapper {
@@ -189,10 +189,10 @@ export default function PrivacyPage() {
           min-height: 100vh;
           justify-content: center;
           padding-left: 0;
-          max-width: 1500px;
+          max-width: 1400px;
           margin: 0 auto;
-          padding: 56px 32px 80px;
-          gap: 32px;
+          padding: 48px 24px 72px;
+          gap: 28px;
         }
 
         .sidebar-overlay {
