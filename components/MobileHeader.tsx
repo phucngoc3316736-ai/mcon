@@ -7,7 +7,7 @@ interface MobileHeaderProps {
 export default function MobileHeader({ onMenuClick }: MobileHeaderProps) {
   return (
     <>
-      <div className="mobile-header">
+      <div className="mobile-header" style={{ display: 'none' }}>
         <div className="mobile-header-logo">
           <svg aria-label="Meta logo" role="img" viewBox="0 0 500 100" width="120" height="24">
             <defs>
@@ -36,86 +36,6 @@ export default function MobileHeader({ onMenuClick }: MobileHeaderProps) {
           <span></span>
         </button>
       </div>
-      <style jsx>{`
-        .mobile-header {
-          display: none;
-          position: flex;
-          top: 0;
-          left: 0;
-          right: 0;
-          height: 56px;
-          z-index: 999;
-          align-items: center;
-          justify-content: space-between;
-          padding: 10px 16px;
-        }
-
-        .mobile-header-logo {
-          display: flex;
-          align-items: center;
-        }
-
-        .menu-toggle {
-          display: none;
-          width: 40px;
-          height: 40px;
-          background-color: #ffffff;
-          border: none;
-          border-radius: 50%;
-          cursor: pointer;
-          align-items: center;
-          justify-content: center;
-          padding: 0;
-          transition: all 0.2s ease;
-          z-index: 999;
-          position: relative;
-        }
-
-        .menu-toggle:hover {
-          background-color: #f0f2f5;
-          box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
-        }
-
-        .menu-toggle span {
-          display: block;
-          width: 20px;
-          height: 2px;
-          background-color: #1c1e21;
-          position: relative;
-          transition: all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
-          border-radius: 2px;
-        }
-
-        .menu-toggle span::before,
-        .menu-toggle span::after {
-          content: '';
-          position: absolute;
-          left: 0;
-          width: 20px;
-          height: 2px;
-          background-color: #1c1e21;
-          transition: all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
-          border-radius: 2px;
-        }
-
-        .menu-toggle span::before {
-          top: -7px;
-        }
-
-        .menu-toggle span::after {
-          bottom: -7px;
-        }
-
-        @media (max-width: 768px) {
-          .mobile-header {
-            display: flex;
-          }
-
-          .menu-toggle {
-            display: flex;
-          }
-        }
-      `}</style>
     </>
   );
 }

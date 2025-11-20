@@ -176,12 +176,16 @@
   justify-content: space-between;
   align-items: center;
   margin-bottom: 12px;
+  width: 100%;
+  box-sizing: border-box;
 }
 
 .accordionLeft {
   display: flex;
   align-items: center;
   gap: 14px;
+  flex: 1;
+  min-width: 0;
 }
 
 .accordionTitle {
@@ -202,6 +206,8 @@
 .infoPill {
   width: 36px;
   height: 36px;
+  min-width: 36px;
+  min-height: 36px;
   border-radius: 120px;
   background: #e2e8f0;
   display: flex;
@@ -209,6 +215,8 @@
   justify-content: center;
   font-weight: 600;
   color: #475569;
+  flex-shrink: 0;
+  font-size: 16px;
 }
 
 .footnote {
@@ -229,15 +237,33 @@
 
 @media (max-width: 600px) {
   .intro h1 {
-    font-size: 28px;
+    font-size: 20px;
   }
-.heroCallout {
+  .heroCallout {
     padding: 2px;
-}
+  }
   .invitationChip {
     flex-direction: column;
     gap: 8px;
     align-items: flex-start;
+  }
+  .accordionCard {
+    padding: 16px 18px;
+  }
+  .accordionLeft {
+    gap: 12px;
+  }
+  .infoPill {
+    width: 32px;
+    height: 32px;
+    min-width: 32px;
+    min-height: 32px;
+    font-size: 14px;
+  }
+  .accordionLeft img {
+    width: 32px;
+    height: 32px;
+    flex-shrink: 0;
   }
 }
 

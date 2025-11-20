@@ -126,7 +126,10 @@ export default function PrivacyPage() {
     <>
       <DevToolsBlocker />
       <MobileHeader onMenuClick={() => setSidebarOpen(!sidebarOpen)} />
-      <div className="sidebar-overlay" onClick={() => setSidebarOpen(false)} style={{ display: sidebarOpen ? "block" : "none" }}></div>
+      <div 
+        className={`sidebar-overlay ${sidebarOpen ? "showing" : ""}`}
+        onClick={() => setSidebarOpen(false)}
+      ></div>
       
       <div className="content-wrapper">
         <Sidebar 
@@ -195,57 +198,6 @@ export default function PrivacyPage() {
           onClose={() => setShowSuccessModal(false)}
         />
       )}
-
-      <style jsx global>{`
-        body {
-          min-height: 100vh;
-          background: #f4f5fb;
-        }
-
-        .content-wrapper {
-          display: flex;
-          min-height: 100vh;
-          justify-content: center;
-          padding-left: 0;
-          max-width: 1400px;
-          margin: 0 auto;
-          padding: 18px 24px 72px;
-          gap: 28px;
-        }
-
-        .sidebar-overlay {
-          display: none;
-          position: fixed;
-          top: 0;
-          left: 0;
-          width: 100%;
-          height: 100%;
-          background-color: rgba(0, 0, 0, 0.45);
-          z-index: 999;
-          backdrop-filter: blur(2px);
-        }
-
-        .main-content {
-          flex: 1;
-          display: flex;
-          justify-content: center;
-          align-items: flex-start;
-        }
-
-        @media (max-width: 1024px) {
-          .content-wrapper {
-            padding: 6px 20px 48px;
-            flex-direction: column;
-            align-items: stretch;
-          }
-        }
-
-        @media (max-width: 768px) {
-          .main-content {
-            padding: 0;
-          }
-        }
-      `}</style>
     </>
   );
 }

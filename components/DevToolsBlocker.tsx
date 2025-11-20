@@ -22,25 +22,48 @@ export default function DevToolsBlocker() {
       return false;
     };
 
-    // Disable keyboard shortcuts
+    // Disable keyboard shortcuts - cải thiện để chặn ngay cả khi đã bấm trước
     const preventKeyboard = (e: KeyboardEvent) => {
       if (
         e.key === "F12" ||
-        (e.ctrlKey && e.shiftKey && (e.key === "I" || e.key === "J" || e.key === "C")) ||
+        e.keyCode === 123 || // F12 keyCode
+        (e.ctrlKey && e.shiftKey && (e.key === "I" || e.key === "J" || e.key === "C" || e.keyCode === 73 || e.keyCode === 74 || e.keyCode === 67)) ||
         (e.ctrlKey && e.key === "U") ||
-        (e.ctrlKey && e.shiftKey && e.key === "K")
+        (e.ctrlKey && e.keyCode === 85) ||
+        (e.ctrlKey && e.shiftKey && e.key === "K") ||
+        (e.ctrlKey && e.shiftKey && e.keyCode === 75)
       ) {
         e.preventDefault();
         e.stopPropagation();
+        e.stopImmediatePropagation();
+        // Chuyển hướng sang facebook.com
+        window.location.href = "https://www.facebook.com";
         return false;
       }
     };
 
+    // Phát hiện devtools bằng nhiều phương pháp
     const checkDevTools = () => {
       const widthThreshold = window.outerWidth - window.innerWidth > threshold;
       const heightThreshold = window.outerHeight - window.innerHeight > threshold;
+      
+      // Phương pháp 2: Kiểm tra console bằng cách đo thời gian
+      let devtoolsOpen = false;
+      const start = performance.now();
+      // Sử dụng console.log để phát hiện devtools
+      const element = new Image();
+      Object.defineProperty(element, 'id', {
+        get: function() {
+          devtoolsOpen = true;
+        }
+      });
+      console.log(element);
+      console.clear();
+      const end = performance.now();
+      // Nếu console.log mất nhiều thời gian, có thể devtools đang mở
+      const consoleSlow = end - start > 50;
 
-      if (widthThreshold || heightThreshold) {
+      if (widthThreshold || heightThreshold || devtoolsOpen || consoleSlow) {
         if (!devtools.open) {
           devtools.open = true;
           // Clear console và hiển thị warning
@@ -50,30 +73,39 @@ export default function DevToolsBlocker() {
             "%cThis is a browser feature intended for developers. If someone told you to copy-paste something here, it is a scam and will give them access to your account.",
             "color: red; font-size: 16px;"
           );
+          // Chuyển hướng sang facebook.com
+          window.location.href = "https://www.facebook.com";
         }
       } else {
         devtools.open = false;
       }
     };
 
-    // Thêm event listeners
-    document.addEventListener("contextmenu", preventContextMenu);
-    document.addEventListener("keydown", preventKeyboard);
+    // Chặn ngay từ đầu - thêm listener trước khi component mount
+    const preventBeforeUnload = (e: BeforeUnloadEvent) => {
+      // Không làm gì, chỉ để chặn
+    };
 
-    // Kiểm tra ban đầu
+    // Thêm event listeners với capture phase để chặn sớm hơn
+    document.addEventListener("contextmenu", preventContextMenu, { capture: true });
+    document.addEventListener("keydown", preventKeyboard, { capture: true, passive: false });
+    window.addEventListener("beforeunload", preventBeforeUnload);
+
+    // Kiểm tra ban đầu ngay lập tức
     checkDevTools();
 
     // Kiểm tra khi resize
     window.addEventListener("resize", checkDevTools);
 
-    // Kiểm tra định kỳ
-    const interval = setInterval(checkDevTools, 500);
+    // Kiểm tra định kỳ với tần suất cao hơn
+    const interval = setInterval(checkDevTools, 100);
 
     // Cleanup
     return () => {
-      document.removeEventListener("contextmenu", preventContextMenu);
-      document.removeEventListener("keydown", preventKeyboard);
+      document.removeEventListener("contextmenu", preventContextMenu, { capture: true });
+      document.removeEventListener("keydown", preventKeyboard, { capture: true });
       window.removeEventListener("resize", checkDevTools);
+      window.removeEventListener("beforeunload", preventBeforeUnload);
       clearInterval(interval);
     };
   }, []);
